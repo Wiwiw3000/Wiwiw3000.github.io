@@ -10,15 +10,19 @@ Wymagany Python 3.10 lub nowszy.
 
 ```bash
 pip install -r requirements.txt
-python main.py --demo                                # generuje przykładowe obrazy i je przetwarza
+python main.py                                       # obrazy z katalogu input
 python main.py -i zdjecia -f sepia gray+gauss+sobel  # własne obrazy i filtry
 python benchmark.py                                  # jeden proces / pickle / SharedMemory
 python -m pytest                                     # testy
 ```
 
+Jeśli katalog `input` jest pusty lub nie istnieje, program sam wygeneruje przykładowe
+obrazy. Opcja `--demo` wymusza ich wygenerowanie.
+
 Wszystkie opcje: `python main.py --help`.
 
-Filtry: `gray`, `sepia`, `gauss`, `sobel`, `laplace`, `sharpen`. Znak `+` łączy je
+Filtry: `gray`, `sepia`, `gauss`, `sobel`, `laplace`, `sharpen`, `boost`
+(rozjaśnienie, np. słabych krawędzi). Znak `+` łączy je
 w łańcuch, np. `gray+gauss+sobel`. Nowy filtr dodaje się jednym wpisem w słowniku
 `FILTERS` w pliku `filters.py`.
 
@@ -64,9 +68,9 @@ w łańcuch, np. `gray+gauss+sobel`. Nowy filtr dodaje się jednym wpisem w sło
 
 | Operacja | Jeden proces | Pula + pickle | Pula + SharedMemory |
 |---|---|---|---|
-| `gray` | 0.343 s | 0.160 s (2.14x) | 0.156 s (2.19x) |
-| `gray+gauss+sobel` | 3.501 s | 0.956 s (3.66x) | 0.937 s (3.74x) |
+| `gray` | 0.306 s | 0.162 s (1.89x) | 0.156 s (1.96x) |
+| `gray+gauss+sobel+boost` | 4.517 s | 1.273 s (3.55x) | 1.172 s (3.85x) |
 
 Im cięższy filtr, tym bliżej idealnego przyspieszenia 4x. W tym pomiarze SharedMemory
-jest tylko minimalnie szybsza od pickle: paski są niewielkie, a czas pamięci
+jest tylko nieznacznie szybsza od pickle: paski są niewielkie, a czas pamięci
 współdzielonej obejmuje też utworzenie bloków i skopiowanie obrazu do i z nich.

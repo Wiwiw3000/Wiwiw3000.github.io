@@ -1,4 +1,3 @@
-"""Dodaje katalog projektu do ścieżki importu (także dla procesów spawn)."""
 import sys
 from pathlib import Path
 

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from filters import (FILTERS, apply_operation, convolve, gaussian_kernel,
+from filters import (FILTERS, GAUSS_RADIUS, apply_operation, convolve, gaussian_kernel,
                      operation_radius, parse_operation)
 
 
@@ -12,7 +12,7 @@ def solid(color, size=(20, 30)):
 def test_convolve_matches_naive_loops():
     rng = np.random.default_rng(1)
     image = rng.integers(0, 256, (6, 7, 3)).astype(np.uint8)
-    kernel = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])  # niesymetryczne
+    kernel = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
     expected = np.zeros(image.shape)
     for y in range(6):
         for x in range(7):
@@ -33,7 +33,7 @@ def test_gaussian_kernel_sums_to_one():
 
 
 def test_grayscale_known_value():
-    assert (apply_operation(solid([255, 0, 0]), "gray") == 76).all()  # 0.299 * 255
+    assert (apply_operation(solid([255, 0, 0]), "gray") == 76).all()
 
 
 def test_sepia_known_value_and_clipping():
@@ -64,7 +64,12 @@ def test_filter_keeps_shape_type_and_input(name):
     assert np.array_equal(image, original)
 
 
+def test_boost_multiplies_and_clips():
+    assert (apply_operation(solid(10), "boost") == 40).all()
+    assert (apply_operation(solid(100), "boost") == 255).all()
+
+
 def test_operation_parsing():
-    assert operation_radius("gray+gauss+sobel") == 7
+    assert operation_radius("gray+gauss+sobel") == GAUSS_RADIUS + 1
     with pytest.raises(ValueError, match="Nieznany filtr"):
         parse_operation("gray+brak")

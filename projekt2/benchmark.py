@@ -1,26 +1,24 @@
-"""Porównanie: jeden proces vs pula z pickle vs pula z pamięcią współdzieloną."""
 import time
 
 import numpy as np
 
 import config
-from filters import apply_operation
+from filters import apply_operation, operation_radius
 from logger_setup import log_header, logger, setup_logging
 from processor import create_process_pool, filter_strip, run_operation
 from shared_image import SharedImage
 
 HEIGHT, WIDTH = 3000, 4000
 REPEATS = 3
-OPERATIONS = ["gray", "gray+gauss+sobel"]  # filtr lekki i ciężki
+OPERATIONS = ["gray", "gray+gauss+sobel+boost"]
 
 
 def run_with_pickle(pool, image: np.ndarray, operation: str) -> np.ndarray:
-    """Cały pasek pikseli jest serializowany w obie strony."""
+    margin = operation_radius(operation)
     futures = []
     for first in range(0, HEIGHT, config.STRIP_ROWS):
         last = min(first + config.STRIP_ROWS, HEIGHT)
-        # Margines 16 wierszy wystarcza dla obu testowanych operacji
-        top, bottom = max(0, first - 16), min(HEIGHT, last + 16)
+        top, bottom = max(0, first - margin), min(HEIGHT, last + margin)
         futures.append(pool.submit(
             filter_strip, image[top:bottom], first - top, last - top, operation
         ))
@@ -28,7 +26,6 @@ def run_with_pickle(pool, image: np.ndarray, operation: str) -> np.ndarray:
 
 
 def run_with_shared_memory(pool, image: np.ndarray, operation: str) -> np.ndarray:
-    """Do procesu trafia tylko nazwa bloku pamięci i numery wierszy."""
     with SharedImage(image.shape) as source, SharedImage(image.shape) as target:
         source.array[:] = image
         run_operation(pool, source, target, operation, config.STRIP_ROWS)
@@ -36,7 +33,6 @@ def run_with_shared_memory(pool, image: np.ndarray, operation: str) -> np.ndarra
 
 
 def measure(function, *args) -> tuple[float, np.ndarray]:
-    """Zwraca najlepszy czas z kilku powtórzeń i wynik funkcji."""
     times = []
     for _ in range(REPEATS):
         start = time.perf_counter()
@@ -52,7 +48,7 @@ def main() -> None:
     image = np.random.default_rng(0).integers(0, 256, (HEIGHT, WIDTH, 3), dtype=np.uint8)
 
     with create_process_pool() as pool:
-        run_with_shared_memory(pool, image, "gray")  # rozgrzewka: start procesów
+        run_with_shared_memory(pool, image, "gray")
         for operation in OPERATIONS:
             base_time, expected = measure(apply_operation, image, operation)
             logger.info("%s | jeden proces: %.3f s", operation, base_time)

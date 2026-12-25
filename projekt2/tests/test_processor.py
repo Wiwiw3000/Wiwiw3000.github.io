@@ -1,8 +1,13 @@
+import os
+import sys
 from multiprocessing.shared_memory import SharedMemory
 
 import numpy as np
 import pytest
 
+import config
+import main
+import processor
 from filters import apply_operation
 from image_io import find_images, load_image, output_path, save_image
 from processor import create_process_pool, process_all, run_operation
@@ -57,6 +62,50 @@ def test_corrupted_file_does_not_stop_others(tmp_path):
     assert [path.name for path in summary.failed] == ["zly.png"]
     assert [path.name for path in summary.saved] == ["dobry_png_sepia.png"]
     assert np.array_equal(load_image(summary.saved[0]), apply_operation(image, "sepia"))
+
+
+def crash(task):
+    os._exit(1)
+
+
+def save_inputs(directory, count=3):
+    directory.mkdir()
+    for number in range(count):
+        save_image(random_image(), directory / f"{number}.png")
+    return find_images(directory)
+
+
+def test_worker_crash_is_reported(tmp_path, monkeypatch):
+    monkeypatch.setattr(processor, "process_strip", crash)
+    summary = process_all(save_inputs(tmp_path / "in"), tmp_path / "out", ["gray"], "png",
+                          workers=2, io_threads=2, strip_rows=32)
+    assert len(summary.failed) == 3 and not summary.saved
+
+
+def test_ctrl_c_does_not_hang(tmp_path, monkeypatch):
+    def interrupted(futures):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(processor, "as_completed", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        process_all(save_inputs(tmp_path / "in"), tmp_path / "out", ["gray", "gauss"], "png",
+                    workers=2, io_threads=2, strip_rows=8)
+
+
+def test_worker_limit():
+    with create_process_pool(1000) as executor:
+        assert executor._max_workers == config.MAX_WORKERS
+
+
+def test_program_writes_author_and_times_to_log(tmp_path, monkeypatch):
+    save_inputs(tmp_path / "in", count=1)
+    log = tmp_path / "test.log"
+    monkeypatch.setattr(sys, "argv", ["main.py", "-i", str(tmp_path / "in"), "-o",
+                                      str(tmp_path / "out"), "-f", "sepia", "--log", str(log)])
+    assert main.main() == 0
+    text = log.read_text(encoding="utf-8")
+    assert config.AUTHOR_LAST_NAME in text and config.AUTHOR_INDEX in text
+    assert "filtrowanie:" in text and "KONIEC" in text
 
 
 def test_find_images_errors(tmp_path):

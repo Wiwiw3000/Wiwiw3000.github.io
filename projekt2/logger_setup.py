@@ -1,8 +1,3 @@
-"""Konfiguracja logowania do pliku i na konsolę.
-
-Do pliku pisze tylko proces główny. Procesy robocze zwracają swoje czasy
-jako wynik, więc nie ma wyścigu o plik logu.
-"""
 import logging
 import multiprocessing
 import platform
@@ -26,7 +21,6 @@ def setup_logging(log_file: Path) -> None:
 
 
 def log_header() -> None:
-    """Zapisuje dane autora i informacje o komputerze."""
     logger.info("=" * 70)
     logger.info("Autor: %s %s | nr indeksu: %s", config.AUTHOR_FIRST_NAME,
                 config.AUTHOR_LAST_NAME, config.AUTHOR_INDEX)

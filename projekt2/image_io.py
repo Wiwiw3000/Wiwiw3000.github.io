@@ -1,7 +1,3 @@
-"""Operacje wejścia/wyjścia: szukanie, wczytywanie i zapis obrazów.
-
-Pillow służy tu wyłącznie do dekodowania i kodowania plików.
-"""
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +7,6 @@ from config import IMAGE_EXTENSIONS
 
 
 def find_images(directory: Path) -> list[Path]:
-    """Zwraca posortowaną listę obrazów z katalogu."""
     if not directory.is_dir():
         raise FileNotFoundError(f"Katalog '{directory}' nie istnieje")
     images = sorted(
@@ -24,9 +19,7 @@ def find_images(directory: Path) -> list[Path]:
 
 
 def load_image(path: Path) -> np.ndarray:
-    """Wczytuje obraz jako tablicę RGB uint8."""
     with Image.open(path) as image:
-        # Zdjęcia z telefonu mają obrót zapisany w metadanych EXIF
         return np.array(ImageOps.exif_transpose(image).convert("RGB"))
 
 
@@ -35,10 +28,6 @@ def save_image(array: np.ndarray, path: Path) -> None:
 
 
 def output_path(directory: Path, source: Path, operation: str, extension: str) -> Path:
-    """Np. kot.jpg + gray+sobel -> kot_jpg_gray-sobel.png
-
-    Rozszerzenie źródła jest w nazwie, aby kot.jpg i kot.png się nie nadpisały.
-    """
     source_type = source.suffix.lstrip(".").lower()
     name = f"{source.stem}_{source_type}_{operation.replace('+', '-')}.{extension}"
     return directory / name
@@ -46,7 +35,6 @@ def output_path(directory: Path, source: Path, operation: str, extension: str) -
 
 def generate_demo_images(directory: Path, count: int = 4,
                          height: int = 2000, width: int = 3000) -> None:
-    """Tworzy przykładowe duże obrazy: gradient, koła i lekki szum."""
     directory.mkdir(parents=True, exist_ok=True)
     y, x = np.mgrid[0:height, 0:width]
     for number in range(1, count + 1):

@@ -1,4 +1,3 @@
-"""Projekt 2 - równoległe filtrowanie obrazów (ProcessPoolExecutor + SharedMemory)."""
 import argparse
 import sys
 import time
@@ -27,7 +26,7 @@ def operation_name(text: str) -> str:
 
 
 def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Równoległe filtrowanie obrazów (ProcessPoolExecutor + SharedMemory)")
     parser.add_argument("-i", "--input", type=Path, default=config.INPUT_DIR,
                         help="katalog z obrazami")
     parser.add_argument("-o", "--output", type=Path, default=config.OUTPUT_DIR,
@@ -50,13 +49,21 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def needs_demo_images(args: argparse.Namespace) -> bool:
+    if args.demo:
+        return True
+    if args.input != config.INPUT_DIR:
+        return False
+    return not args.input.exists() or not any(args.input.iterdir())
+
+
 def main() -> int:
-    """Zwraca kod wyjścia: 0 - sukces, 1 - błąd, 130 - przerwano (Ctrl+C)."""
     args = parse_arguments()
     try:
         setup_logging(args.log)
         log_header()
-        if args.demo:
+        if needs_demo_images(args):
+            logger.info("Generowanie przykładowych obrazów w katalogu %s", args.input)
             generate_demo_images(args.input)
         paths = find_images(args.input)
         logger.info("Obrazy: %d | operacje: %s", len(paths), ", ".join(args.filters))
@@ -78,6 +85,5 @@ def main() -> int:
     return 1 if summary.failed else 0
 
 
-# Obowiązkowe zabezpieczenie: przy metodzie spawn każdy proces importuje ten plik
 if __name__ == "__main__":
     sys.exit(main())
