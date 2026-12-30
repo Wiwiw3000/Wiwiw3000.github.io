@@ -1,12 +1,12 @@
-const sm=HE,mix=mix2,N1=t=>Math.max(0,Math.min(1,t)),SWX=2400,SWY=1350;
+const sm=HE,mix=mix2,N1=t=>Math.max(0,Math.min(1,t));let SWX=2400,SWY=1350,MK=1; 
 const LAKE=[272,452,132,66],BAG=[1262,520,236,132],POL=[640,452,378,236],LAKE2=[1830,1010,210,104],POLA=[[1960,380,170,84],[1290,1010,180,92],[330,1080,150,78]];
 const szE=(x,y,[a,b,c,d],s,k)=>Math.hypot((x-a)/c,(y-b)/d)+(vn(x/26,y/15,s)-.5)*k+(vn(x/8,y/5,s+1)-.5)*k*.35;
 const blE=(x,y,q,s,k)=>Math.hypot((x-q[0])/q[2],(y-q[1])/q[3])>1.9?9:szE(x,y,q,s,k),jezE=(x,y)=>Math.min(szE(x,y,LAKE,201,.42),blE(x,y,LAKE2,203,.4)),bagE=(x,y)=>szE(x,y,BAG,211,.34),polE=(x,y)=>{let m=szE(x,y,POL,221,.4);for(const q of POLA)m=Math.min(m,blE(x,y,q,223,.4));return m};
 const kal=(x,y)=>vn(x/27,y/13,231)*.7+vn(x/9,y/5,232)*.3;
-const RZ=[];{const P=[[1010,-20],[1046,60],[1002,140],[1050,226],[1104,300],[1090,370],[1140,440]];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let k=0;k<16;k++){const t=k/16,f=j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(-a[j]+3*b[j]-3*c[j]+d[j])*t*t*t);RZ.push([f(0),f(1)])}}}
+let RZ=[];{const P=[[1010,-20],[1046,60],[1002,140],[1050,226],[1104,300],[1090,370],[1140,440]];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let k=0;k<16;k++){const t=k/16,f=j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(-a[j]+3*b[j]-3*c[j]+d[j])*t*t*t);RZ.push([f(0),f(1)])}}}
 const rzE=(x,y)=>{if(x<970||x>1180||y>455)return 9;let m=1e9;for(const p of RZ){const d=((x-p[0])**2+((y-p[1])*1.4)**2);if(d<m)m=d}return Math.sqrt(m)/(11+vn(x/20,y/20,241)*4)+(vn(x/6,y/4,242)-.5)*.3};
 const mokro=(x,y)=>jezE(x,y)<1||rzE(x,y)<1||(bagE(x,y)<.98&&kal(x,y)>.52);
-let GN,GD;const WODA=[],BLY=[];
+let GN,GD,WODA=[];const BLY=[];
 function zrobTlo(){const w=SWX*HK,h=SWY*HK,a=new ImageData(w,h),b=new ImageData(w,h),A=a.data,B=b.data;
  for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const x=X*HS,y=Y*HS,po=polE(x,y),je=jezE(x,y),ba=bagE(x,y),rz=rzE(x,y),n=vn(x/13,y/7,3)-.5,n2=vn(x/4,y/2.4,4)-.5,g1=hs(X,Y)-.5,la=vn(x/40,y/19,12);
   const pw=N1((1.12-po)/.3);let r='grass',v=.25+pw*.2+n*.3+n2*.16+g1*.13;
@@ -84,7 +84,7 @@ function rysuj(scena){const W=cv.width,H=cv.height,z=kam.z;L=[];SW_=[];POD=[];NA
  if(dzien<1)g.drawImage(GN,0,0,SWX,SWY);if(dzien>0){g.globalAlpha=dzien;g.drawImage(GD,0,0,SWX,SWY);g.globalAlpha=1}
  for(let i=0;i<WODA.length;i++){const[x,y,k]=WODA[i];if(!vis(x,y,4))continue;if(k==1){const q=(T*.9+hs(i,5))%1,e=(q-.5)*13;let j=0,m=1e9;for(let u=0;u<RZ.length;u+=3){const d=(x-RZ[u][0])**2+(y-RZ[u][1])**2;if(d<m){m=d;j=u}}const a=RZ[Math.max(0,j-3)],c=RZ[Math.min(RZ.length-1,j+3)],D=Math.hypot(c[0]-a[0],c[1]-a[1])||1,X=x+(c[0]-a[0])/D*e,Y=y+(c[1]-a[1])/D*e;g.globalAlpha=Math.sin(q*3.14)*.8;g.fillStyle=i&1?cl('blue',4):cl('blue',3);rk(X,Y,1,2.5);g.globalAlpha=1;continue}const w=Math.sin(T*(k?.8:1.4)+i*2.3);if(w>.1){g.globalAlpha=(w-.1)*(k?.45:.8);g.fillStyle=k?cl('moss',5):dzien>.5?'#d8eef0':cl('blue',4);rk(x+Math.sin(T*.5+i)*3,y+Math.sin(T*.8+x*.1)*.8,2.5+i%4,.5);g.globalAlpha=1}}
  scena&&scena();POD.forEach(f=>f());
- g.fillStyle='#04080c';g.globalAlpha=.42;for(const d of DRZ)if(vis(d.x,d.y,60)&&!d.ukr?.()){g.beginPath();g.ellipse(d.x+3,d.y+1,d.n[0]=='d'?34:15,d.n[0]=='d'?13:6,0,0,7);g.fill()}g.globalAlpha=1;
+ g.fillStyle='#04080c';g.globalAlpha=.42;for(const d of DRZ)if(vis(d.x,d.y,60)&&!d.ukr?.()){g.beginPath();g.ellipse(d.x+3*MK,d.y+1*MK,(d.n[0]=='d'?34:15)*MK,(d.n[0]=='d'?13:6)*MK,0,0,7);g.fill()}g.globalAlpha=1;
  for(const d of OZD)if(vis(d.x,d.y,30)&&!d.ukr?.())L.push({s:d.m?chyt(d.n,wiatr(d.x,d.y),d.m):SPR[d.n],x:d.x,y:d.y+(d.w?Math.sin(T+d.x)*.6:0),sy:d.w?d.y-20:d.y,o:{f:d.f}});
  for(const d of DRZ)if(vis(d.x,d.y,120)&&!d.ukr?.()){L.push({s:chyt(d.n,wiatr(d.x,d.y),d.m),x:d.x,y:d.y,sy:d.y,o:{f:d.f}});if(d.n[0]=='d'&&dzien<.6){const q=(T*.23+d.x*.01)%1;if(q>.05)L.push({oczy:1,x:d.x,y:d.y-24,sy:d.y+1})}}
  L.sort((a,b)=>a.sy-b.sy);for(const d of L)if(d.pl!=null)rysP(d);else if(d.fn)d.fn();else if(d.oczy){g.globalAlpha=1-dzien;g.fillStyle=cl('fire',4);rk(d.x-3.5,d.y-1,2,1.5);rk(d.x+1.5,d.y-1,2,1.5);g.globalAlpha=1;swiatlo(d.x,d.y,16,'#ffa63c',.5*(1-dzien))}else rysS(d);
