@@ -1,0 +1,774 @@
+{
+ "zeren": 15,
+ "vihy": {
+  "kultyst1": {
+   "nazva": "Перший культист",
+   "rozumnyi": 5,
+   "povilnyi": 5,
+   "efektyvnyi": 5
+  },
+  "dim_kultystiv_1": {
+   "nazva": "Намет стоїть",
+   "rozumnyi": 6,
+   "povilnyi": 8,
+   "efektyvnyi": 6
+  },
+  "lokacia1": {
+   "nazva": "Хата Домовика (перша локація)",
+   "rozumnyi": 9,
+   "povilnyi": 15,
+   "efektyvnyi": 9
+  },
+  "emocia1": {
+   "nazva": "Перші емоції",
+   "rozumnyi": 11,
+   "povilnyi": 17,
+   "efektyvnyi": 11
+  },
+  "kr2": {
+   "nazva": "Головний кристал рівень 2",
+   "rozumnyi": 18,
+   "povilnyi": 18,
+   "efektyvnyi": 18
+  },
+  "shahta_2": {
+   "nazva": "Шахта рівень 2, перші кристали",
+   "rozumnyi": 24,
+   "povilnyi": 41,
+   "efektyvnyi": 24
+  },
+  "pryzov1": {
+   "nazva": "Перший призов",
+   "rozumnyi": 24,
+   "povilnyi": 42,
+   "efektyvnyi": 24
+  },
+  "lokacia_2": {
+   "nazva": "Гай Лісовика",
+   "rozumnyi": 37,
+   "povilnyi": 53,
+   "efektyvnyi": 37
+  },
+  "napad1": {
+   "nazva": "Люди з факелами",
+   "rozumnyi": 27,
+   "povilnyi": 27,
+   "efektyvnyi": 27
+  },
+  "selo1": {
+   "nazva": "Перша вилазка в село",
+   "rozumnyi": 25,
+   "povilnyi": 78,
+   "efektyvnyi": 25
+  },
+  "vivtar_stykhii_1": {
+   "nazva": "Вівтар стихії збудовано",
+   "rozumnyi": 67,
+   "povilnyi": 77,
+   "efektyvnyi": 67
+  },
+  "duhiv_3": {
+   "nazva": "3 духи в локаціях",
+   "rozumnyi": 120,
+   "povilnyi": 165,
+   "efektyvnyi": 116
+  },
+  "kr3": {
+   "nazva": "Головний кристал рівень 3",
+   "rozumnyi": 139,
+   "povilnyi": 168,
+   "efektyvnyi": 139
+  },
+  "shahta_3": {
+   "nazva": "Шахта рівень 3",
+   "rozumnyi": 226,
+   "povilnyi": 215,
+   "efektyvnyi": 200
+  },
+  "dim_zaruchnykiv_3": {
+   "nazva": "Дім заручників",
+   "rozumnyi": 250,
+   "povilnyi": 252,
+   "efektyvnyi": 281
+  },
+  "duhiv_7": {
+   "nazva": "7 духів",
+   "rozumnyi": 272,
+   "povilnyi": 378,
+   "efektyvnyi": 271
+  },
+  "kr4": {
+   "nazva": "Головний кристал рівень 4",
+   "rozumnyi": 296,
+   "povilnyi": 546,
+   "efektyvnyi": 307
+  },
+  "shahta_4": {
+   "nazva": "Шахта рівень 4, руїни й бури",
+   "rozumnyi": 435,
+   "povilnyi": 578,
+   "efektyvnyi": 390
+  },
+  "znah_dusha": {
+   "nazva": "Перший кристал душі",
+   "rozumnyi": 483,
+   "povilnyi": 653,
+   "efektyvnyi": 474
+  },
+  "lok_riv3": {
+   "nazva": "Перша локація рівня 3",
+   "rozumnyi": 851,
+   "povilnyi": 753,
+   "efektyvnyi": 803
+  },
+  "duhiv_12": {
+   "nazva": "12 духів",
+   "rozumnyi": 446,
+   "povilnyi": 686,
+   "efektyvnyi": 438
+  },
+  "kr5": {
+   "nazva": "Головний кристал рівень 5",
+   "rozumnyi": 544,
+   "povilnyi": 1188,
+   "efektyvnyi": 544
+  },
+  "duhiv_24": {
+   "nazva": "Усі 24 духи",
+   "rozumnyi": 614,
+   "povilnyi": 1250,
+   "efektyvnyi": 614
+  },
+  "vse3": {
+   "nazva": "Усі локації рівня 3",
+   "rozumnyi": 1128,
+   "povilnyi": 1477,
+   "efektyvnyi": 1121
+  }
+ },
+ "pokaznyky": {
+  "kr5_naigirshyi": {
+   "nazva": "Рівень 5: найдовша гра, год",
+   "rozumnyi": 9.6,
+   "povilnyi": 20.6,
+   "efektyvnyi": 9.7
+  },
+  "dniv": {
+   "nazva": "Рівень 5: ігрових днів, 2 сесії на день",
+   "rozumnyi": 6.0,
+   "povilnyi": 23.8,
+   "efektyvnyi": 6.0
+  },
+  "ne_dijshly": {
+   "nazva": "Ігор, що не дійшли до рівня 5",
+   "rozumnyi": 0,
+   "povilnyi": 0,
+   "efektyvnyi": 0
+  },
+  "ne_24": {
+   "nazva": "Ігор без усіх 24 духів за 70 год",
+   "rozumnyi": 0,
+   "povilnyi": 0,
+   "efektyvnyi": 0
+  },
+  "pauza_1h": {
+   "nazva": "Найдовше без жодної дії, перша година, хв",
+   "rozumnyi": 10,
+   "povilnyi": 6,
+   "efektyvnyi": 10
+  },
+  "pauza_1h_pry": {
+   "nazva": "Найдовше без нового, перша година, хв",
+   "rozumnyi": 11,
+   "povilnyi": 11,
+   "efektyvnyi": 11
+  },
+  "pauza_dali": {
+   "nazva": "Найдовше без дії до рівня 5, хв",
+   "rozumnyi": 31,
+   "povilnyi": 42,
+   "efektyvnyi": 29
+  },
+  "pauza_dali_pry": {
+   "nazva": "Найдовше без нового до рівня 5, хв",
+   "rozumnyi": 45,
+   "povilnyi": 233,
+   "efektyvnyi": 40
+  },
+  "napadiv": {
+   "nazva": "Нападів за гру (медіана)",
+   "rozumnyi": 17,
+   "povilnyi": 25,
+   "efektyvnyi": 19
+  },
+  "peremog": {
+   "nazva": "  відбито повністю, %",
+   "rozumnyi": 92,
+   "povilnyi": 95,
+   "efektyvnyi": 91
+  },
+  "porazok": {
+   "nazva": "  поразка, %",
+   "rozumnyi": 2,
+   "povilnyi": 1,
+   "efektyvnyi": 3
+  },
+  "zagynulo": {
+   "nazva": "Культистів загинуло (медіана)",
+   "rozumnyi": 0,
+   "povilnyi": 0,
+   "efektyvnyi": 0
+  },
+  "pryzoviv": {
+   "nazva": "Призовів за гру (медіана)",
+   "rozumnyi": 31,
+   "povilnyi": 32,
+   "efektyvnyi": 31
+  },
+  "zaruchnykiv": {
+   "nazva": "Заручників стало культистами (медіана)",
+   "rozumnyi": 11,
+   "povilnyi": 20,
+   "efektyvnyi": 12
+  }
+ },
+ "ekonomika": {
+  "derevo": {
+   "rozumnyi": [
+    9159,
+    8460,
+    0
+   ],
+   "povilnyi": [
+    20713,
+    19853,
+    14
+   ],
+   "efektyvnyi": [
+    8878,
+    8166,
+    0
+   ]
+  },
+  "kamin": {
+   "rozumnyi": [
+    9817,
+    9307,
+    0
+   ],
+   "povilnyi": [
+    21759,
+    21093,
+    35
+   ],
+   "efektyvnyi": [
+    9555,
+    9090,
+    0
+   ]
+  },
+  "krystal": {
+   "rozumnyi": [
+    10220,
+    9860,
+    0
+   ],
+   "povilnyi": [
+    21278,
+    20758,
+    38
+   ],
+   "efektyvnyi": [
+    10038,
+    9780,
+    0
+   ]
+  },
+  "travy": {
+   "rozumnyi": [
+    1194,
+    418,
+    0
+   ],
+   "povilnyi": [
+    4332,
+    2723,
+    0
+   ],
+   "efektyvnyi": [
+    829,
+    401,
+    0
+   ]
+  },
+  "strah": {
+   "rozumnyi": [
+    677,
+    660,
+    0
+   ],
+   "povilnyi": [
+    820,
+    700,
+    0
+   ],
+   "efektyvnyi": [
+    727,
+    660,
+    0
+   ]
+  },
+  "smutok": {
+   "rozumnyi": [
+    638,
+    630,
+    0
+   ],
+   "povilnyi": [
+    631,
+    630,
+    0
+   ],
+   "efektyvnyi": [
+    605,
+    590,
+    0
+   ]
+  },
+  "gniv": {
+   "rozumnyi": [
+    648,
+    640,
+    0
+   ],
+   "povilnyi": [
+    632,
+    600,
+    0
+   ],
+   "efektyvnyi": [
+    654,
+    640,
+    0
+   ]
+  },
+  "spokiy": {
+   "rozumnyi": [
+    674,
+    630,
+    0
+   ],
+   "povilnyi": [
+    726,
+    670,
+    0
+   ],
+   "efektyvnyi": [
+    651,
+    630,
+    0
+   ]
+  }
+ },
+ "kinets": {
+  "derevo": {
+   "rozumnyi": [
+    31351,
+    27505
+   ],
+   "povilnyi": [
+    33610,
+    30426
+   ],
+   "efektyvnyi": [
+    32062,
+    31215
+   ]
+  },
+  "kamin": {
+   "rozumnyi": [
+    29854,
+    29097
+   ],
+   "povilnyi": [
+    32731,
+    32089
+   ],
+   "efektyvnyi": [
+    34308,
+    33424
+   ]
+  },
+  "krystal": {
+   "rozumnyi": [
+    32210,
+    28080
+   ],
+   "povilnyi": [
+    34004,
+    30600
+   ],
+   "efektyvnyi": [
+    36040,
+    31260
+   ]
+  },
+  "travy": {
+   "rozumnyi": [
+    3921,
+    3798
+   ],
+   "povilnyi": [
+    5424,
+    4200
+   ],
+   "efektyvnyi": [
+    3900,
+    3853
+   ]
+  }
+ },
+ "najgirshyi": {
+  "remont": 29,
+  "riven4": 272,
+  "pauza": 32
+ },
+ "bez_vylazok": {
+  "riven": 5,
+  "chas": 3068,
+  "vihy": {
+   "kr2": 18,
+   "kr3": 705,
+   "kr4": 1252,
+   "kr5": 3068
+  }
+ },
+ "biy": {
+  "trio": {
+   "1": 15,
+   "2": 19,
+   "3": 24
+  },
+  "odnakovi": {
+   "ataka": 46,
+   "zahyst": 45,
+   "kontrol": 61,
+   "rozvidka": 46,
+   "pidtrymka": 65,
+   "khytrist": 50
+  },
+  "zmishani": 69,
+  "u_top10": {
+   "perelesnyk": 18,
+   "vovkulaka": 11,
+   "tserber": 13,
+   "tengu": 1,
+   "lisovyk": 6,
+   "bolotnyk": 13,
+   "golem": 16,
+   "draugr": 6,
+   "rusalka": 22,
+   "viy": 9,
+   "gorgona": 9,
+   "yuki_onna": 12,
+   "mara": 3,
+   "bludychky": 28,
+   "banshi": 6,
+   "hugin_munin": 10,
+   "huha": 23,
+   "chugaister": 7,
+   "feniks": 9,
+   "satyr": 11,
+   "domovyk": 37,
+   "kikimora": 1,
+   "kitsune": 10,
+   "puka": 20
+  },
+  "duhy": {
+   "perelesnyk": {
+    "vnesok": 101,
+    "slabke": 90,
+    "po_misiiah": [
+     106,
+     100,
+     101,
+     98
+    ]
+   },
+   "vovkulaka": {
+    "vnesok": 100,
+    "slabke": 95,
+    "po_misiiah": [
+     104,
+     99,
+     98,
+     101
+    ]
+   },
+   "tserber": {
+    "vnesok": 100,
+    "slabke": 91,
+    "po_misiiah": [
+     104,
+     99,
+     100,
+     99
+    ]
+   },
+   "tengu": {
+    "vnesok": 100,
+    "slabke": 96,
+    "po_misiiah": [
+     104,
+     100,
+     97,
+     99
+    ]
+   },
+   "lisovyk": {
+    "vnesok": 101,
+    "slabke": 96,
+    "po_misiiah": [
+     102,
+     100,
+     99,
+     100
+    ]
+   },
+   "bolotnyk": {
+    "vnesok": 99,
+    "slabke": 91,
+    "po_misiiah": [
+     102,
+     99,
+     99,
+     96
+    ]
+   },
+   "golem": {
+    "vnesok": 99,
+    "slabke": 83,
+    "po_misiiah": [
+     102,
+     104,
+     100,
+     92
+    ]
+   },
+   "draugr": {
+    "vnesok": 100,
+    "slabke": 93,
+    "po_misiiah": [
+     102,
+     100,
+     101,
+     99
+    ]
+   },
+   "rusalka": {
+    "vnesok": 102,
+    "slabke": 79,
+    "po_misiiah": [
+     107,
+     101,
+     103,
+     98
+    ]
+   },
+   "viy": {
+    "vnesok": 101,
+    "slabke": 85,
+    "po_misiiah": [
+     103,
+     100,
+     100,
+     99
+    ]
+   },
+   "gorgona": {
+    "vnesok": 99,
+    "slabke": 85,
+    "po_misiiah": [
+     100,
+     100,
+     99,
+     96
+    ]
+   },
+   "yuki_onna": {
+    "vnesok": 99,
+    "slabke": 76,
+    "po_misiiah": [
+     106,
+     99,
+     101,
+     91
+    ]
+   },
+   "mara": {
+    "vnesok": 102,
+    "slabke": 91,
+    "po_misiiah": [
+     94,
+     101,
+     106,
+     107
+    ]
+   },
+   "bludychky": {
+    "vnesok": 96,
+    "slabke": 70,
+    "po_misiiah": [
+     93,
+     99,
+     101,
+     89
+    ]
+   },
+   "banshi": {
+    "vnesok": 100,
+    "slabke": 89,
+    "po_misiiah": [
+     87,
+     100,
+     102,
+     110
+    ]
+   },
+   "hugin_munin": {
+    "vnesok": 100,
+    "slabke": 88,
+    "po_misiiah": [
+     89,
+     101,
+     103,
+     104
+    ]
+   },
+   "huha": {
+    "vnesok": 99,
+    "slabke": 79,
+    "po_misiiah": [
+     99,
+     103,
+     101,
+     93
+    ]
+   },
+   "chugaister": {
+    "vnesok": 100,
+    "slabke": 77,
+    "po_misiiah": [
+     108,
+     99,
+     100,
+     95
+    ]
+   },
+   "feniks": {
+    "vnesok": 101,
+    "slabke": 94,
+    "po_misiiah": [
+     104,
+     99,
+     99,
+     104
+    ]
+   },
+   "satyr": {
+    "vnesok": 100,
+    "slabke": 75,
+    "po_misiiah": [
+     108,
+     100,
+     102,
+     91
+    ]
+   },
+   "domovyk": {
+    "vnesok": 96,
+    "slabke": 56,
+    "po_misiiah": [
+     91,
+     98,
+     95,
+     102
+    ]
+   },
+   "kikimora": {
+    "vnesok": 101,
+    "slabke": 82,
+    "po_misiiah": [
+     96,
+     99,
+     100,
+     111
+    ]
+   },
+   "kitsune": {
+    "vnesok": 100,
+    "slabke": 87,
+    "po_misiiah": [
+     92,
+     99,
+     96,
+     113
+    ]
+   },
+   "puka": {
+    "vnesok": 101,
+    "slabke": 88,
+    "po_misiiah": [
+     96,
+     99,
+     98,
+     113
+    ]
+   }
+  },
+  "ok": true,
+  "solo": {
+   "perelesnyk": 4,
+   "vovkulaka": 4,
+   "tserber": 4,
+   "tengu": 4,
+   "lisovyk": 5,
+   "bolotnyk": 4,
+   "golem": 4,
+   "draugr": 4,
+   "rusalka": 5,
+   "viy": 4,
+   "gorgona": 5,
+   "yuki_onna": 3,
+   "mara": 3,
+   "bludychky": 0,
+   "banshi": 3,
+   "hugin_munin": 3,
+   "huha": 4,
+   "chugaister": 3,
+   "feniks": 4,
+   "satyr": 3,
+   "domovyk": 0,
+   "kikimora": 3,
+   "kitsune": 3,
+   "puka": 4
+  },
+  "min": 96,
+  "max": 102
+ },
+ "pryzov": {
+  "para": {
+   "serednie": 2.19,
+   "naigirshe": 4
+  },
+  "tryika": {
+   "serednie": 1.41,
+   "naigirshe": 4
+  },
+  "dusha": {
+   "serednie": 1,
+   "naigirshe": 1
+  }
+ },
+ "vidbytok": "61a62ef9710e54ca5f6dfee9b71a48193bd36d3293438a1db67bfaffca9dd8fe"
+}

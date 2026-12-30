@@ -1,0 +1,1860 @@
+{
+ "versia": "0.1 пропозиція",
+ "chas": {
+  "odynycia": "хвилина активної гри",
+  "oflain_ekvivalent_hv": 20,
+  "oflain_realni_godyny_do_povnogo": 5,
+  "oflain_napady": false,
+  "pauza_koly_zgornuto": true
+ },
+ "resursy": {
+  "derevo": {
+   "nazva": "Дерево",
+   "de": "sklad"
+  },
+  "kamin": {
+   "nazva": "Камінь",
+   "de": "sklad"
+  },
+  "krystal": {
+   "nazva": "Прості кристали",
+   "de": "sklad"
+  },
+  "travy": {
+   "nazva": "Трави",
+   "de": "sklad"
+  },
+  "k_zemlia": {
+   "nazva": "Кристал землі",
+   "de": "laboratoria"
+  },
+  "k_voda": {
+   "nazva": "Кристал води",
+   "de": "laboratoria"
+  },
+  "k_tin": {
+   "nazva": "Кристал тіні",
+   "de": "laboratoria"
+  },
+  "k_vogon": {
+   "nazva": "Кристал вогню",
+   "de": "laboratoria"
+  },
+  "k_strah": {
+   "nazva": "Кристал страху",
+   "de": "laboratoria"
+  },
+  "k_smutok": {
+   "nazva": "Кристал смутку",
+   "de": "laboratoria"
+  },
+  "k_gniv": {
+   "nazva": "Кристал гніву",
+   "de": "laboratoria"
+  },
+  "k_spokiy": {
+   "nazva": "Кристал спокою",
+   "de": "laboratoria"
+  },
+  "dusha": {
+   "nazva": "Кристал душі",
+   "de": "laboratoria"
+  }
+ },
+ "emocii": {
+  "strah": "Страх",
+  "smutok": "Смуток",
+  "gniv": "Гнів",
+  "spokiy": "Спокій"
+ },
+ "stykhii": {
+  "zemlia": "Земля",
+  "voda": "Вода",
+  "tin": "Тінь",
+  "vogon": "Вогонь"
+ },
+ "start": {
+  "pochatok_hv": 3,
+  "derevo": 60,
+  "kamin": 60,
+  "pershyi_kultyst_hv": 5,
+  "gribnyk_pislia_domovyka_hv": 2,
+  "gribnyk_strah": 25,
+  "persha_pechera_nagoroda": {
+   "k_zemlia": 1,
+   "k_strah": 1
+  },
+  "hvylia_rivnia2_nagoroda": {
+   "derevo": 50,
+   "kamin": 50
+  },
+  "smoloskypy_pislia_rivnia2_hv": 9,
+  "smoloskypy_liudei": 3
+ },
+ "geroi": {
+  "zbyraie_za_hv": {
+   "derevo": 3,
+   "kamin": 3
+  },
+  "buduie_yak_kultystiv": 1
+ },
+ "bez_blokuvannia": {
+  "krystal_za_hv_z_rivnia2": 0.5,
+  "emocii_domovyk_spokiy_za_hv": 0.3,
+  "emocii_lis_strah_za_hv": 0.3,
+  "opys": "Герой, кристал, Домовик і ліс дають трохи завжди, навіть без культистів і складу"
+ },
+ "bazova_mistkist": {
+  "sklad": 100,
+  "emocia": 40,
+  "krystal_vydu": 2
+ },
+ "golovnyi_krystal": {
+  "rivni": [
+   {
+    "riven": 1,
+    "nazva": "Тьмяний, у камені",
+    "cina": {},
+    "emocii": {},
+    "duhiv_u_lokaciah": 0,
+    "shahta_riven": 0,
+    "ohoroncy": 1,
+    "budov_odnochasno": 1,
+    "zemlia": 34,
+    "krystaliv_u_sumishi": 2
+   },
+   {
+    "riven": 2,
+    "nazva": "Камінь тріснув",
+    "cina": {
+     "derevo": 30,
+     "kamin": 40
+    },
+    "emocii": {
+     "strah": 20
+    },
+    "duhiv_u_lokaciah": 1,
+    "shahta_riven": 1,
+    "ohoroncy": 2,
+    "budov_odnochasno": 1,
+    "zemlia": 42,
+    "krystaliv_u_sumishi": 2
+   },
+   {
+    "riven": 3,
+    "nazva": "Кам'яне коло",
+    "cina": {
+     "derevo": 150,
+     "kamin": 200,
+     "krystal": 180
+    },
+    "emocii": {
+     "strah": 50,
+     "spokiy": 40
+    },
+    "duhiv_u_lokaciah": 3,
+    "shahta_riven": 2,
+    "ohoroncy": 3,
+    "budov_odnochasno": 2,
+    "zemlia": 54,
+    "krystaliv_u_sumishi": 3
+   },
+   {
+    "riven": 4,
+    "nazva": "Висить у повітрі",
+    "cina": {
+     "derevo": 400,
+     "kamin": 500,
+     "krystal": 600,
+     "travy": 80
+    },
+    "emocii": {
+     "strah": 110,
+     "spokiy": 110,
+     "smutok": 110
+    },
+    "duhiv_u_lokaciah": 7,
+    "shahta_riven": 3,
+    "ohoroncy": 4,
+    "budov_odnochasno": 2,
+    "zemlia": 66,
+    "krystaliv_u_sumishi": 3
+   },
+   {
+    "riven": 5,
+    "nazva": "Печать відкрита",
+    "cina": {
+     "derevo": 1000,
+     "kamin": 1200,
+     "krystal": 1400,
+     "travy": 250,
+     "k_zemlia": 1,
+     "k_voda": 1,
+     "k_tin": 1,
+     "k_vogon": 1
+    },
+    "emocii": {
+     "strah": 280,
+     "spokiy": 280,
+     "smutok": 280,
+     "gniv": 280
+    },
+    "duhiv_u_lokaciah": 12,
+    "shahta_riven": 4,
+    "ohoroncy": 5,
+    "budov_odnochasno": 3,
+    "zemlia": 78,
+    "krystaliv_u_sumishi": 3
+   }
+  ]
+ },
+ "kultysty": {
+  "prykhid_kozhni_hv": 3,
+  "maks_na_budovi": 4,
+  "stepin_robotnykiv": 0.8,
+  "rubka_dereva_za_hv": 4,
+  "nikoly_menshe": 2
+ },
+ "budivli": {
+  "shahta": {
+   "nazva": "Шахта",
+   "rozmir": 11,
+   "maks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rivni": [
+    {
+     "cina": {},
+     "robota": 0,
+     "riven_krystala": 1
+    },
+    {
+     "cina": {
+      "derevo": 30,
+      "kamin": 50
+     },
+     "robota": 8,
+     "riven_krystala": 2
+    },
+    {
+     "cina": {
+      "derevo": 180,
+      "kamin": 220,
+      "krystal": 120
+     },
+     "robota": 36,
+     "riven_krystala": 3
+    },
+    {
+     "cina": {
+      "derevo": 450,
+      "kamin": 600,
+      "krystal": 450
+     },
+     "robota": 110,
+     "riven_krystala": 4
+    },
+    {
+     "cina": {
+      "derevo": 1000,
+      "kamin": 1300,
+      "krystal": 1300
+     },
+     "robota": 260,
+     "riven_krystala": 5
+    }
+   ]
+  },
+  "dim_kultystiv": {
+   "nazva": "Дім культистів",
+   "rozmir": 9,
+   "maks": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 20,
+      "kamin": 10
+     },
+     "robota": 3,
+     "riven_krystala": 1,
+     "mist": 2
+    },
+    {
+     "cina": {
+      "derevo": 60,
+      "kamin": 40
+     },
+     "robota": 9,
+     "riven_krystala": 2,
+     "mist": 4
+    },
+    {
+     "cina": {
+      "derevo": 170,
+      "kamin": 150,
+      "krystal": 60
+     },
+     "robota": 30,
+     "riven_krystala": 3,
+     "mist": 6
+    },
+    {
+     "cina": {
+      "derevo": 400,
+      "kamin": 350,
+      "krystal": 250
+     },
+     "robota": 80,
+     "riven_krystala": 4,
+     "mist": 9
+    },
+    {
+     "cina": {
+      "derevo": 800,
+      "kamin": 800,
+      "krystal": 800
+     },
+     "robota": 180,
+     "riven_krystala": 5,
+     "mist": 12
+    }
+   ]
+  },
+  "sklad": {
+   "nazva": "Склад",
+   "rozmir": 9,
+   "maks": [
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 25,
+      "kamin": 25
+     },
+     "robota": 4,
+     "riven_krystala": 1,
+     "mistkist": 100
+    },
+    {
+     "cina": {
+      "derevo": 75,
+      "kamin": 60
+     },
+     "robota": 9,
+     "riven_krystala": 2,
+     "mistkist": 250
+    },
+    {
+     "cina": {
+      "derevo": 200,
+      "kamin": 180,
+      "krystal": 60
+     },
+     "robota": 30,
+     "riven_krystala": 3,
+     "mistkist": 400
+    },
+    {
+     "cina": {
+      "derevo": 450,
+      "kamin": 450,
+      "krystal": 250
+     },
+     "robota": 80,
+     "riven_krystala": 4,
+     "mistkist": 700
+    },
+    {
+     "cina": {
+      "derevo": 700,
+      "kamin": 750,
+      "krystal": 600
+     },
+     "robota": 160,
+     "riven_krystala": 5,
+     "mistkist": 1200
+    }
+   ]
+  },
+  "dim_zaruchnykiv": {
+   "nazva": "Дім заручників",
+   "rozmir": 9,
+   "maks": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "pershyi_riven": 3,
+   "rivni": [
+    null,
+    null,
+    {
+     "cina": {
+      "derevo": 150,
+      "kamin": 200,
+      "krystal": 60
+     },
+     "robota": 25,
+     "riven_krystala": 3,
+     "mist": 2
+    },
+    {
+     "cina": {
+      "derevo": 350,
+      "kamin": 450,
+      "krystal": 200
+     },
+     "robota": 70,
+     "riven_krystala": 4,
+     "mist": 4
+    },
+    {
+     "cina": {
+      "derevo": 600,
+      "kamin": 900,
+      "krystal": 600
+     },
+     "robota": 150,
+     "riven_krystala": 5,
+     "mist": 6
+    }
+   ]
+  },
+  "vivtar_stykhii": {
+   "nazva": "Вівтар стихії",
+   "odyn_na_stykhiu": true,
+   "bilia_dzherela_mnozhnyk_chasu": 0.8,
+   "rozmir": 7,
+   "maks": [
+    0,
+    1,
+    2,
+    4,
+    4
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 40,
+      "kamin": 60,
+      "krystal": 15
+     },
+     "robota": 10,
+     "riven_krystala": 2,
+     "krystaliv": 100,
+     "chas": 15
+    },
+    {
+     "cina": {
+      "derevo": 180,
+      "kamin": 220,
+      "krystal": 180
+     },
+     "robota": 40,
+     "riven_krystala": 3,
+     "krystaliv": 100,
+     "chas": 10
+    },
+    {
+     "cina": {
+      "derevo": 400,
+      "kamin": 450,
+      "krystal": 450
+     },
+     "robota": 90,
+     "riven_krystala": 4,
+     "krystaliv": 100,
+     "chas": 6
+    }
+   ]
+  },
+  "vivtar_emocii": {
+   "nazva": "Вівтар емоцій",
+   "rozmir": 7,
+   "maks": [
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 40,
+      "kamin": 50,
+      "krystal": 15
+     },
+     "robota": 10,
+     "riven_krystala": 2,
+     "krystaliv": 30,
+     "emocii": 40,
+     "chas": 12
+    },
+    {
+     "cina": {
+      "derevo": 180,
+      "kamin": 200,
+      "krystal": 150,
+      "travy": 40
+     },
+     "robota": 40,
+     "riven_krystala": 3,
+     "krystaliv": 30,
+     "emocii": 40,
+     "chas": 8
+    },
+    {
+     "cina": {
+      "derevo": 400,
+      "kamin": 400,
+      "krystal": 400,
+      "travy": 120
+     },
+     "robota": 90,
+     "riven_krystala": 4,
+     "krystaliv": 30,
+     "emocii": 40,
+     "chas": 5
+    }
+   ]
+  },
+  "laboratoria": {
+   "nazva": "Лабораторія",
+   "rozmir": 9,
+   "maks": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 60,
+      "kamin": 60,
+      "krystal": 10
+     },
+     "robota": 10,
+     "riven_krystala": 2,
+     "emocia": 60,
+     "krystal_vydu": 3
+    },
+    {
+     "cina": {
+      "derevo": 200,
+      "kamin": 220,
+      "krystal": 150
+     },
+     "robota": 40,
+     "riven_krystala": 3,
+     "emocia": 160,
+     "krystal_vydu": 6
+    },
+    {
+     "cina": {
+      "derevo": 450,
+      "kamin": 500,
+      "krystal": 450
+     },
+     "robota": 100,
+     "riven_krystala": 4,
+     "emocia": 360,
+     "krystal_vydu": 10
+    }
+   ]
+  },
+  "pidval_duhiv": {
+   "nazva": "Підвал духів",
+   "rozmir": 9,
+   "maks": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 40,
+      "kamin": 90
+     },
+     "robota": 8,
+     "riven_krystala": 2,
+     "nish": 4
+    },
+    {
+     "cina": {
+      "derevo": 150,
+      "kamin": 260,
+      "krystal": 100
+     },
+     "robota": 35,
+     "riven_krystala": 3,
+     "nish": 8
+    },
+    {
+     "cina": {
+      "derevo": 350,
+      "kamin": 600,
+      "krystal": 300
+     },
+     "robota": 90,
+     "riven_krystala": 4,
+     "nish": 12
+    }
+   ]
+  },
+  "vezha": {
+   "nazva": "Сторожова вежа",
+   "rozmir": 5,
+   "maks": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 60,
+      "kamin": 40
+     },
+     "robota": 8,
+     "riven_krystala": 2,
+     "poperedzhennia": 3
+    },
+    {
+     "cina": {
+      "derevo": 160,
+      "kamin": 120,
+      "krystal": 60
+     },
+     "robota": 25,
+     "riven_krystala": 3,
+     "poperedzhennia": 5
+    },
+    {
+     "cina": {
+      "derevo": 350,
+      "kamin": 300,
+      "krystal": 200
+     },
+     "robota": 60,
+     "riven_krystala": 4,
+     "poperedzhennia": 7
+    }
+   ]
+  },
+  "lokacia": {
+   "nazva": "Локація духа",
+   "rozmir": 7,
+   "maks": [
+    1,
+    4,
+    8,
+    14,
+    24
+   ],
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 50,
+      "kamin": 50,
+      "krystal": 10
+     },
+     "robota": 7,
+     "riven_krystala": 1,
+     "mnozhnyk": 1.0,
+     "vidpochynok": 8
+    },
+    {
+     "cina": {
+      "derevo": 180,
+      "kamin": 180,
+      "krystal": 150,
+      "travy": 40
+     },
+     "robota": 35,
+     "riven_krystala": 3,
+     "mnozhnyk": 1.25,
+     "vidpochynok": 6
+    },
+    {
+     "cina": {
+      "derevo": 380,
+      "kamin": 380,
+      "krystal": 350,
+      "travy": 100
+     },
+     "robota": 80,
+     "riven_krystala": 4,
+     "mnozhnyk": 1.5,
+     "vidpochynok": 4,
+     "krystal_svoei_stykhii": 1
+    }
+   ]
+  },
+  "stara_hata": {
+   "nazva": "Стара хата Домовика",
+   "rozmir": 7,
+   "maks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "opys": "перший рівень локації Домовика, лише лагодимо; входить у ліміт локацій",
+   "rivni": [
+    {
+     "cina": {
+      "derevo": 30,
+      "kamin": 25
+     },
+     "robota": 5,
+     "riven_krystala": 1
+    }
+   ]
+  }
+ },
+ "shahta": {
+  "bonus_za_riven_shahty": 0.15,
+  "poverhy": [
+   {
+    "id": "kamin",
+    "nazva": "Камінь",
+    "riven": 1,
+    "mist": 3,
+    "dae": {
+     "kamin": 4.0
+    },
+    "nebezpeka": null
+   },
+   {
+    "id": "pechery",
+    "nazva": "Кристальні печери",
+    "riven": 2,
+    "mist": 3,
+    "dae": {
+     "krystal": 2.5
+    },
+    "nebezpeka": {
+     "nazva": "Обвал",
+     "shans_za_hv": 0.01,
+     "zakryto_hv": 3
+    }
+   },
+   {
+    "id": "zatopleni",
+    "nazva": "Затоплені печери",
+    "riven": 3,
+    "mist": 3,
+    "dae": {
+     "travy": 0.8,
+     "krystal": 1.5
+    },
+    "nebezpeka": {
+     "nazva": "Вода",
+     "shans_za_hv": 0.01,
+     "zakryto_hv": 4
+    }
+   },
+   {
+    "id": "ruiny",
+    "nazva": "Руїни",
+    "riven": 4,
+    "mist": 3,
+    "dae": {
+     "krystal": 2.0,
+     "kamin": 1.0
+    },
+    "nebezpeka": {
+     "nazva": "Прокляття: сон, ніхто не гине",
+     "shans_za_hv": 0.01,
+     "zakryto_hv": 5
+    }
+   },
+   {
+    "id": "lava",
+    "nazva": "Лава",
+    "riven": 5,
+    "mist": 4,
+    "dae": {
+     "krystal": 4.0
+    },
+    "nebezpeka": {
+     "nazva": "Перегрів",
+     "shans_za_hv": 0.02,
+     "zakryto_hv": 4
+    }
+   }
+  ],
+  "znahidky": {
+   "stykhiinyi": {
+    "poverhy": [
+     "pechery",
+     "zatopleni",
+     "ruiny",
+     "lava"
+    ],
+    "shans_za_liudyno_hv": 0.002,
+    "garantia_liudyno_hv": 600
+   },
+   "dusha": {
+    "poverhy": [
+     "ruiny",
+     "lava"
+    ],
+    "shans_za_liudyno_hv": 0.0025,
+    "garantia_liudyno_hv": 450
+   }
+  },
+  "bury": {
+   "z_rivnia_shahty": 4,
+   "maks": [
+    0,
+    0,
+    0,
+    2,
+    4
+   ],
+   "cina": {
+    "derevo": 150,
+    "kamin": 250,
+    "krystal": 200
+   },
+   "zamist_kultystiv": 2,
+   "pidozra_za_hv": 0.05
+  },
+  "bezpeka": "У шахті ніхто не гине, шахту не можна зруйнувати"
+ },
+ "shliakhy_riven3": {
+  "shahta": {
+   "glybshe": {
+    "nazva": "Глибше",
+    "znahidky_mnozhnyk": 1.75,
+    "nebezpeka_mnozhnyk": 1.5
+   },
+   "shyrshe": {
+    "nazva": "Ширше",
+    "mist_na_poversi": 1
+   }
+  },
+  "dim_kultystiv": {
+   "robitnyky": {
+    "nazva": "Робітники",
+    "robota_mnozhnyk": 1.15
+   },
+   "shpyguny": {
+    "nazva": "Шпигуни",
+    "pidozra_za_hv": -0.1
+   }
+  },
+  "sklad": {
+   "velykyi": {
+    "nazva": "Великий",
+    "mistkist_mnozhnyk": 1.3
+   },
+   "shovanyi": {
+    "nazva": "Схований",
+    "kradut_mnozhnyk": 0.4
+   }
+  },
+  "dim_zaruchnykiv": {
+   "strah": {
+    "nazva": "Страх",
+    "emocii_mnozhnyk": 1.5,
+    "pidozra_za_hv": 0.05
+   },
+   "vira": {
+    "nazva": "Віра",
+    "dovira_mnozhnyk": 1.5
+   }
+  }
+ },
+ "sela": {
+  "spysok": [
+   {
+    "id": "vilshanka",
+    "nazva": "Вільшанка",
+    "typ": "мале",
+    "riven_krystala": 1,
+    "doroga": 2,
+    "emocii": 16
+   },
+   {
+    "id": "kamianka",
+    "nazva": "Кам'янка",
+    "typ": "мале",
+    "riven_krystala": 2,
+    "doroga": 3,
+    "emocii": 18
+   },
+   {
+    "id": "suhyi_yar",
+    "nazva": "Сухий Яр",
+    "typ": "мале",
+    "riven_krystala": 3,
+    "doroga": 5,
+    "emocii": 22
+   },
+   {
+    "id": "zabolottia",
+    "nazva": "Заболоття",
+    "typ": "середнє",
+    "riven_krystala": 3,
+    "doroga": 6,
+    "emocii": 26
+   },
+   {
+    "id": "dubravytsia",
+    "nazva": "Дубравиця",
+    "typ": "середнє",
+    "riven_krystala": 4,
+    "doroga": 8,
+    "emocii": 32
+   },
+   {
+    "id": "gorodyshche",
+    "nazva": "Велике Городище",
+    "typ": "велике",
+    "riven_krystala": 5,
+    "doroga": 10,
+    "emocii": 45
+   }
+  ],
+  "sprava_hv": 2,
+  "vidpochynok_sela_hv": 10,
+  "bez_vidpochynku_mnozhnyk": 0.5,
+  "vira_bonus_na_100": 0.5,
+  "pochatkova_pidozra": 10,
+  "pidozra_spad_za_hv": 0.15,
+  "dii": {
+   "rozvidka": {
+    "nazva": "Розвідати",
+    "emocia": null,
+    "mnozhnyk": 0,
+    "pidozra": 1,
+    "vira": 0,
+    "z_rivnia": 1
+   },
+   "nalyakaty": {
+    "nazva": "Налякати",
+    "emocia": "strah",
+    "mnozhnyk": 1.0,
+    "pidozra": 10,
+    "vira": 0,
+    "z_rivnia": 1
+   },
+   "dopomogty": {
+    "nazva": "Допомогти",
+    "emocia": "spokiy",
+    "mnozhnyk": 0.9,
+    "pidozra": -10,
+    "vira": 6,
+    "z_rivnia": 1
+   },
+   "tuzhlyva_pisnia": {
+    "nazva": "Навіяти смуток",
+    "emocia": "smutok",
+    "mnozhnyk": 0.9,
+    "pidozra": 5,
+    "vira": 0,
+    "z_rivnia": 2
+   },
+   "dratuvaty": {
+    "nazva": "Роздратувати",
+    "emocia": "gniv",
+    "mnozhnyk": 1.0,
+    "pidozra": 12,
+    "vira": -3,
+    "z_rivnia": 2
+   }
+  },
+  "stany": [
+   {
+    "vid": 0,
+    "nazva": "спокійне"
+   },
+   {
+    "vid": 40,
+    "nazva": "стривожене, є варта"
+   },
+   {
+    "vid": 70,
+    "nazva": "вороже, частокіл і священик"
+   }
+  ],
+  "poranennia": {
+   "vid_pidozry": 40,
+   "shans": 0.25
+  }
+ },
+ "liudy_v_lisi": {
+  "zliakaty": {
+   "strah": 4,
+   "gniv": 2,
+   "pidozra": 3
+  },
+  "zlovyty": {
+   "zaruchnykiv": 1,
+   "pidozra": 5
+  },
+  "zaplutaty": {
+   "pidozra": 0
+  },
+  "vbyty": {
+   "pidozra": 20,
+   "nastupnyi_napad_liudei": 3
+  }
+ },
+ "napady": {
+  "porig_pidozry": 40,
+  "shans_za_hv_na_100_pidozry": 0.05,
+  "pauza_mizh_napadamy_hv": 30,
+  "vypadkovi_gosti": {
+   "shans_za_hv": 0.02,
+   "chastka_liudei": 0.6
+  },
+  "liudei_za_rivnem_krystala": [
+   2,
+   4,
+   10,
+   17,
+   26
+  ],
+  "dodatkova_liudyna_na_kozhni_pidozry_ponad_porig": 20,
+  "zahyst": {
+   "peremoga": 0.9,
+   "chastkovo": 0.5
+  },
+  "poshkodzheni_budivli": {
+   "chastkovo": 1,
+   "porazka": 3
+  },
+  "poshkodzhennia_stupeni": [
+   "дірки",
+   "пів будинку",
+   "руїни"
+  ],
+  "remont_chastka_ciny": [
+   0.1,
+   0.2,
+   0.35
+  ],
+  "remont_chastka_roboty": 0.3,
+  "remont_lyshe": [
+   "derevo",
+   "kamin"
+  ],
+  "kradut_chastka": 0.1,
+  "nedotorkane_na_skladi": 100,
+  "kultystiv_gyne_maks": 1,
+  "pidozra_pislia_napadu": -20,
+  "poshkodzhena_pracuie": 0.5
+ },
+ "zaruchnyky": {
+  "smutok_za_hv": 0.25,
+  "dovira_za_hv": {
+   "yizha": 0.5,
+   "teplo": 0.3,
+   "muzyka": 0.4
+  },
+  "yizha_travy_za_hv": 0.15,
+  "teplo_derevo_za_hv": 0.2,
+  "muzyka": "дух підтримки вдома",
+  "dovira_do_kultysta": 100,
+  "spokiy_za_hv_pislia_doviry": {
+   "vid": 50,
+   "za_hv": 0.15
+  },
+  "ne_spodobalos_vidpuskaiemo_hv": 240
+ },
+ "likuvannia": {
+  "travy": 10,
+  "opys": "10 трав: поранений дух одразу здоровий"
+ },
+ "duhy": [
+  {
+   "id": "perelesnyk",
+   "nazva": "Перелесник",
+   "rol": "ataka",
+   "mif": "Україна",
+   "sumish": [
+    "k_vogon",
+    "k_gniv"
+   ],
+   "ochky": {
+    "zhyttia": 22,
+    "syla": 26,
+    "shvydkist": 16,
+    "zdibnist": 36
+   },
+   "zdibnist": "Вогняний слід",
+   "typ": "vogon",
+   "znachennia": 2.29,
+   "perezariadka": 12,
+   "cilei": 4,
+   "tryvalist": 5,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "vovkulaka",
+   "nazva": "Вовкулака",
+   "rol": "ataka",
+   "mif": "Україна",
+   "sumish": [
+    "k_tin",
+    "k_gniv"
+   ],
+   "ochky": {
+    "zhyttia": 26,
+    "syla": 30,
+    "shvydkist": 20,
+    "zdibnist": 24
+   },
+   "zdibnist": "Полювання",
+   "typ": "poliuvannia",
+   "znachennia": 0.63,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 0.8
+  },
+  {
+   "id": "tserber",
+   "nazva": "Цербер",
+   "rol": "ataka",
+   "mif": "Греція",
+   "sumish": [
+    "k_vogon",
+    "k_strah"
+   ],
+   "ochky": {
+    "zhyttia": 30,
+    "syla": 24,
+    "shvydkist": 12,
+    "zdibnist": 34
+   },
+   "zdibnist": "Три голови",
+   "typ": "udar",
+   "znachennia": 5.9,
+   "perezariadka": 9,
+   "cilei": 3,
+   "tryvalist": 0,
+   "pauza_udaru": 1.4
+  },
+  {
+   "id": "tengu",
+   "nazva": "Тенгу",
+   "rol": "ataka",
+   "mif": "Японія",
+   "sumish": [
+    "k_vogon",
+    "k_tin",
+    "k_gniv"
+   ],
+   "ochky": {
+    "zhyttia": 22,
+    "syla": 24,
+    "shvydkist": 20,
+    "zdibnist": 34
+   },
+   "zdibnist": "Віяло",
+   "typ": "viter",
+   "znachennia": 2.71,
+   "perezariadka": 13,
+   "cilei": 5,
+   "tryvalist": 2,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "lisovyk",
+   "nazva": "Лісовик",
+   "rol": "zahyst",
+   "mif": "Україна",
+   "sumish": [
+    "k_zemlia",
+    "k_strah"
+   ],
+   "ochky": {
+    "zhyttia": 42,
+    "syla": 16,
+    "shvydkist": 8,
+    "zdibnist": 34
+   },
+   "zdibnist": "Коріння",
+   "typ": "skuvaty",
+   "znachennia": 2.31,
+   "perezariadka": 14,
+   "cilei": 4,
+   "tryvalist": 0,
+   "pauza_udaru": 1.6
+  },
+  {
+   "id": "bolotnyk",
+   "nazva": "Болотник",
+   "rol": "zahyst",
+   "mif": "Україна",
+   "sumish": [
+    "k_voda",
+    "k_gniv"
+   ],
+   "ochky": {
+    "zhyttia": 42,
+    "syla": 12,
+    "shvydkist": 4,
+    "zdibnist": 42
+   },
+   "zdibnist": "Трясовина",
+   "typ": "povilno",
+   "znachennia": 0.25,
+   "perezariadka": 14,
+   "cilei": 99,
+   "tryvalist": 7,
+   "pauza_udaru": 1.8
+  },
+  {
+   "id": "golem",
+   "nazva": "Голем",
+   "rol": "zahyst",
+   "mif": "Єврейська легенда",
+   "sumish": [
+    "k_zemlia",
+    "dusha"
+   ],
+   "ochky": {
+    "zhyttia": 34,
+    "syla": 10,
+    "shvydkist": 4,
+    "zdibnist": 52
+   },
+   "zdibnist": "Глина",
+   "typ": "shchyt",
+   "znachennia": 20.5,
+   "perezariadka": 14,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 2.0
+  },
+  {
+   "id": "draugr",
+   "nazva": "Драугр",
+   "rol": "zahyst",
+   "mif": "Скандинавія",
+   "sumish": [
+    "k_zemlia",
+    "k_gniv"
+   ],
+   "ochky": {
+    "zhyttia": 38,
+    "syla": 16,
+    "shvydkist": 8,
+    "zdibnist": 38
+   },
+   "zdibnist": "Встає знову",
+   "typ": "vstaie",
+   "znachennia": 0.18,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.5
+  },
+  {
+   "id": "rusalka",
+   "nazva": "Русалка",
+   "rol": "kontrol",
+   "mif": "Україна",
+   "sumish": [
+    "k_voda",
+    "k_smutok"
+   ],
+   "ochky": {
+    "zhyttia": 24,
+    "syla": 18,
+    "shvydkist": 14,
+    "zdibnist": 44
+   },
+   "zdibnist": "Пісня",
+   "typ": "skuvaty",
+   "znachennia": 7.4,
+   "perezariadka": 13,
+   "cilei": 4,
+   "tryvalist": 0,
+   "pauza_udaru": 1.2
+  },
+  {
+   "id": "viy",
+   "nazva": "Вій",
+   "rol": "kontrol",
+   "mif": "Україна",
+   "sumish": [
+    "k_tin",
+    "dusha"
+   ],
+   "ochky": {
+    "zhyttia": 34,
+    "syla": 18,
+    "shvydkist": 4,
+    "zdibnist": 44
+   },
+   "zdibnist": "Погляд",
+   "typ": "skuvaty",
+   "znachennia": 5.4,
+   "perezariadka": 28,
+   "cilei": 99,
+   "tryvalist": 0,
+   "pauza_udaru": 2.0
+  },
+  {
+   "id": "gorgona",
+   "nazva": "Горгона",
+   "rol": "kontrol",
+   "mif": "Греція",
+   "sumish": [
+    "k_zemlia",
+    "k_voda",
+    "k_gniv"
+   ],
+   "ochky": {
+    "zhyttia": 28,
+    "syla": 20,
+    "shvydkist": 8,
+    "zdibnist": 44
+   },
+   "zdibnist": "Кам'яний погляд",
+   "typ": "skuvaty",
+   "znachennia": 8.0,
+   "perezariadka": 15,
+   "cilei": 3,
+   "tryvalist": 0,
+   "pauza_udaru": 1.5
+  },
+  {
+   "id": "yuki_onna",
+   "nazva": "Юкі-онна",
+   "rol": "kontrol",
+   "mif": "Японія",
+   "sumish": [
+    "k_voda",
+    "dusha"
+   ],
+   "ochky": {
+    "zhyttia": 24,
+    "syla": 18,
+    "shvydkist": 14,
+    "zdibnist": 44
+   },
+   "zdibnist": "Мороз",
+   "typ": "povilno",
+   "znachennia": 0.42,
+   "perezariadka": 14,
+   "cilei": 99,
+   "tryvalist": 8,
+   "pauza_udaru": 1.2
+  },
+  {
+   "id": "mara",
+   "nazva": "Мара",
+   "rol": "rozvidka",
+   "mif": "Україна",
+   "sumish": [
+    "k_tin",
+    "k_strah"
+   ],
+   "ochky": {
+    "zhyttia": 22,
+    "syla": 20,
+    "shvydkist": 24,
+    "zdibnist": 34
+   },
+   "zdibnist": "Тінь",
+   "typ": "mitka",
+   "znachennia": 0.17,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "bludychky",
+   "nazva": "Блудички",
+   "rol": "rozvidka",
+   "mif": "Україна",
+   "sumish": [
+    "k_vogon",
+    "k_smutok"
+   ],
+   "ochky": {
+    "zhyttia": 36,
+    "syla": 0,
+    "shvydkist": 34,
+    "zdibnist": 30
+   },
+   "zdibnist": "Розліт",
+   "typ": "mitka",
+   "znachennia": 0.76,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "banshi",
+   "nazva": "Банші",
+   "rol": "rozvidka",
+   "mif": "Ірландія",
+   "sumish": [
+    "k_tin",
+    "k_smutok"
+   ],
+   "ochky": {
+    "zhyttia": 24,
+    "syla": 18,
+    "shvydkist": 22,
+    "zdibnist": 36
+   },
+   "zdibnist": "Крик",
+   "typ": "skuvaty",
+   "znachennia": 1.86,
+   "perezariadka": 16,
+   "cilei": 99,
+   "tryvalist": 0,
+   "pauza_udaru": 1.2
+  },
+  {
+   "id": "hugin_munin",
+   "nazva": "Гуґін і Мунін",
+   "rol": "rozvidka",
+   "mif": "Скандинавія",
+   "sumish": [
+    "k_tin",
+    "k_spokiy"
+   ],
+   "ochky": {
+    "zhyttia": 20,
+    "syla": 20,
+    "shvydkist": 28,
+    "zdibnist": 32
+   },
+   "zdibnist": "Око й пам'ять",
+   "typ": "slabshi_udary",
+   "znachennia": 0.15,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 0.8
+  },
+  {
+   "id": "huha",
+   "nazva": "Хуха",
+   "rol": "pidtrymka",
+   "mif": "Україна",
+   "sumish": [
+    "k_zemlia",
+    "k_smutok"
+   ],
+   "ochky": {
+    "zhyttia": 28,
+    "syla": 12,
+    "shvydkist": 16,
+    "zdibnist": 44
+   },
+   "zdibnist": "Тепле хутро",
+   "typ": "likuie",
+   "znachennia": 30,
+   "perezariadka": 8,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "chugaister",
+   "nazva": "Чугайстер",
+   "rol": "pidtrymka",
+   "mif": "Україна",
+   "sumish": [
+    "k_vogon",
+    "k_spokiy"
+   ],
+   "ochky": {
+    "zhyttia": 32,
+    "syla": 12,
+    "shvydkist": 12,
+    "zdibnist": 44
+   },
+   "zdibnist": "Танець",
+   "typ": "sylnishi",
+   "znachennia": 0.83,
+   "perezariadka": 14,
+   "cilei": 0,
+   "tryvalist": 8,
+   "pauza_udaru": 1.6
+  },
+  {
+   "id": "feniks",
+   "nazva": "Фенікс",
+   "rol": "pidtrymka",
+   "mif": "Греція",
+   "sumish": [
+    "k_vogon",
+    "dusha"
+   ],
+   "ochky": {
+    "zhyttia": 32,
+    "syla": 26,
+    "shvydkist": 18,
+    "zdibnist": 24
+   },
+   "zdibnist": "Попіл",
+   "typ": "povertaie",
+   "znachennia": 0.25,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "satyr",
+   "nazva": "Сатир",
+   "rol": "pidtrymka",
+   "mif": "Греція",
+   "sumish": [
+    "k_voda",
+    "k_spokiy"
+   ],
+   "ochky": {
+    "zhyttia": 28,
+    "syla": 14,
+    "shvydkist": 18,
+    "zdibnist": 40
+   },
+   "zdibnist": "Флейта",
+   "typ": "shvydshi",
+   "znachennia": 0.51,
+   "perezariadka": 14,
+   "cilei": 0,
+   "tryvalist": 8,
+   "pauza_udaru": 1.2
+  },
+  {
+   "id": "domovyk",
+   "nazva": "Домовик",
+   "rol": "khytrist",
+   "mif": "Україна",
+   "sumish": [
+    "k_zemlia",
+    "k_spokiy"
+   ],
+   "ochky": {
+    "zhyttia": 40,
+    "syla": 0,
+    "shvydkist": 20,
+    "zdibnist": 40
+   },
+   "zdibnist": "Клубок диму",
+   "typ": "slabshi_udary",
+   "znachennia": 0.42,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "kikimora",
+   "nazva": "Кікімора",
+   "rol": "khytrist",
+   "mif": "Україна",
+   "sumish": [
+    "k_voda",
+    "k_strah"
+   ],
+   "ochky": {
+    "zhyttia": 26,
+    "syla": 14,
+    "shvydkist": 22,
+    "zdibnist": 38
+   },
+   "zdibnist": "Плутанина",
+   "typ": "menshe_smilyvosti",
+   "znachennia": 0.22,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.2
+  },
+  {
+   "id": "kitsune",
+   "nazva": "Кіцуне",
+   "rol": "khytrist",
+   "mif": "Японія",
+   "sumish": [
+    "k_vogon",
+    "k_tin",
+    "k_spokiy"
+   ],
+   "ochky": {
+    "zhyttia": 22,
+    "syla": 18,
+    "shvydkist": 26,
+    "zdibnist": 34
+   },
+   "zdibnist": "Чужа подоба",
+   "typ": "fora",
+   "znachennia": 4.9,
+   "perezariadka": 0,
+   "cilei": 0,
+   "tryvalist": 0,
+   "pauza_udaru": 1.0
+  },
+  {
+   "id": "puka",
+   "nazva": "Пука",
+   "rol": "khytrist",
+   "mif": "Ірландія",
+   "sumish": [
+    "k_zemlia",
+    "k_tin",
+    "k_strah"
+   ],
+   "ochky": {
+    "zhyttia": 28,
+    "syla": 14,
+    "shvydkist": 26,
+    "zdibnist": 32
+   },
+   "zdibnist": "Чорний кінь",
+   "typ": "zavozyt",
+   "znachennia": 30.1,
+   "perezariadka": 12,
+   "cilei": 1,
+   "tryvalist": 0,
+   "pauza_udaru": 1.4
+  }
+ ],
+ "roli": {
+  "ataka": "Атака",
+  "zahyst": "Захист",
+  "kontrol": "Контроль",
+  "rozvidka": "Розвідка",
+  "pidtrymka": "Підтримка",
+  "khytrist": "Хитрість"
+ },
+ "biy": {
+  "biudzhet_ochok": 100,
+  "zhyttia": {
+   "baza": 60,
+   "za_ochko": 4
+  },
+  "syla_za_sek": {
+   "baza": 1.0,
+   "za_ochko": 0.18
+  },
+  "shvydkist_dorogy": {
+   "baza": 0.8,
+   "za_ochko": 0.015
+  },
+  "liudyna": {
+   "smilyvist": 50,
+   "udar_za_sek": 2.0
+  },
+  "maks_sekund": 90,
+  "amulet_zdibnosti": 0.6,
+  "amulet_z_khytristiu": 0.9,
+  "pastky_shkoda": 45,
+  "pastky_z_rozvidkoiu": 0.2,
+  "pastky_z_khytristiu": 0.6,
+  "na_zahysnyka": 0.65,
+  "zahyst_mensha_shkoda": 0.75,
+  "slabke_misce_mnozhnyk_zdibnosti": 0.5,
+  "rezhym": {
+   "legko": 0.9,
+   "ryzyk": 0.6
+  },
+  "perevirky": [
+   {
+    "nazva": "Напад на ліс",
+    "liudei": 15,
+    "pastky": false,
+    "amulet": false
+   },
+   {
+    "nazva": "Мале село",
+    "liudei": 13,
+    "pastky": true,
+    "amulet": false
+   },
+   {
+    "nazva": "Середнє село",
+    "liudei": 14,
+    "pastky": true,
+    "amulet": false
+   },
+   {
+    "nazva": "Велике село з амулетом",
+    "liudei": 13,
+    "pastky": true,
+    "amulet": true
+   }
+  ],
+  "dopustyme_vidhylennia": 0.1
+ },
+ "pryzov": {
+  "para": {
+   "svii": 0.4,
+   "susidy": [
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  "try": {
+   "svii": 0.7,
+   "druhyi": 0.3
+  },
+  "stykhia_i_dusha": 1.0,
+  "z_dusheiu": 1.0,
+  "garantia_svogo_na_sprobi": 4,
+  "pislia_dvokh_dublikativ_novyi": true,
+  "dublikat_znyzhka_lokacii": 0.25,
+  "pershyi_navchalnyi": "lisovyk",
+  "susidy_pravylo": "дві інші емоції тієї ж стихії та дві інші стихії тієї ж емоції",
+  "chas_pryzovu_hv": 1
+ },
+ "navchannia": [
+  {
+   "krok": 1,
+   "tryger": "Старт гри, ніч, герой біля завалу",
+   "tekst": "Веди героя до старої шахти",
+   "pidsvitka": "Вхід у шахту",
+   "nagoroda": "—"
+  },
+  {
+   "krok": 2,
+   "tryger": "Герой підійшов до завалу",
+   "tekst": "Розчисти вхід. Дошки й камінь ще знадобляться",
+   "pidsvitka": "Завал",
+   "nagoroda": "60 дерева, 60 каменю"
+  },
+  {
+   "krok": 3,
+   "tryger": "Вхід відкрито",
+   "tekst": "Торкнись тьмяного кристала",
+   "pidsvitka": "Головний кристал",
+   "nagoroda": "Кристал блимає, з’являється верхня смужка ресурсів"
+  },
+  {
+   "krok": 4,
+   "tryger": "Прийшов перший культист",
+   "tekst": "Хтось побачив світло. Постав йому намет",
+   "pidsvitka": "Кнопка будівництва, зелені клітинки",
+   "nagoroda": "Дім культистів, місце для 2"
+  },
+  {
+   "krok": 5,
+   "tryger": "Намет готовий",
+   "tekst": "Постав культиста добувати камінь",
+   "pidsvitka": "Шахта, поверх 1",
+   "nagoroda": "Камінь щохвилини"
+  },
+  {
+   "krok": 6,
+   "tryger": "Кристал показав стару хату",
+   "tekst": "Полагодь хату. У ній хтось спить",
+   "pidsvitka": "Стара хата",
+   "nagoroda": "Домовик прокидається"
+  },
+  {
+   "krok": 7,
+   "tryger": "Грибник підійшов до лісу",
+   "tekst": "Пошли Домовика налякати грибника",
+   "pidsvitka": "Домовик, потім грибник",
+   "nagoroda": "25 страху"
+  },
+  {
+   "krok": 8,
+   "tryger": "Є страх, дерево й камінь на рівень 2",
+   "tekst": "Нагодуй кристал страхом",
+   "pidsvitka": "Головний кристал, кнопка «Рости»",
+   "nagoroda": "Хвиля світла: 50 дерева й 50 каменю"
+  },
+  {
+   "krok": 9,
+   "tryger": "Кристал рівня 2",
+   "tekst": "Відкрий новий поверх шахти",
+   "pidsvitka": "Шахта, кнопка покращення",
+   "nagoroda": "Кристальні печери, 1 кристал землі й 1 кристал страху"
+  },
+  {
+   "krok": 10,
+   "tryger": "Напрямок до села відкрито, Домовик вільний",
+   "tekst": "Пошли Домовика до Вільшанки",
+   "pidsvitka": "Вільшанка на карті, коло дальності",
+   "nagoroda": "Перші емоції із села"
+  },
+  {
+   "krok": 11,
+   "tryger": "До лісу йдуть перші люди з факелами",
+   "tekst": "Люди з факелами! Домовик сам не впорається",
+   "pidsvitka": "Знак тривоги, край лісу",
+   "nagoroda": "Страх і гнів, одну будівлю треба полагодити"
+  },
+  {
+   "krok": 12,
+   "tryger": "Є пошкоджена будівля",
+   "tekst": "Полагодь дірки: торкнись будівлі",
+   "pidsvitka": "Пошкоджена будівля",
+   "nagoroda": "Будівля знову працює на повну"
+  },
+  {
+   "krok": 13,
+   "tryger": "Є кристал землі й кристал страху",
+   "tekst": "Злий два кристали в один",
+   "pidsvitka": "Головний кристал, два місця для кристалів",
+   "nagoroda": "Лісовик у кристалі, перша спроба гарантована"
+  },
+  {
+   "krok": 14,
+   "tryger": "Кристал із духом лежить у підвалі або біля печаті",
+   "tekst": "Побудуй гай, потім розбий кристал",
+   "pidsvitka": "Вільні клітинки, локація «Гай»",
+   "nagoroda": "Лісовик охороняє ліс"
+  },
+  {
+   "krok": 15,
+   "tryger": "Лісовик у лісі",
+   "tekst": "Одного духа пошли, одного лиши вдома",
+   "pidsvitka": "Кнопка охорони",
+   "nagoroda": "Місце другого охоронця"
+  },
+  {
+   "krok": 16,
+   "tryger": "Є ресурси на вівтар",
+   "tekst": "Постав вівтар землі. Він робить кристали",
+   "pidsvitka": "Вівтар стихії у списку будівель",
+   "nagoroda": "Гравець далі грає сам"
+  }
+ ]
+}
