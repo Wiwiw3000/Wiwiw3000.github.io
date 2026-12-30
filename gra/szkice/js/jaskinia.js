@@ -35,7 +35,6 @@ function zrobJaskinie(){
  for(const k in SPR)if(k.startsWith('ucz'))dek(SPR[k]);
  JP=plotno(JW,JH)
 }
-const mix2=(a,b,t)=>a+(b-a)*t;
 const HE=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};
 function rysujJaskinie(g,o){
  const{t,moc,pek,fala,rozlot,hero,aura={}}=o,W=JW,H=JH,im=new ImageData(W,H),D=im.data,IX=new Uint8Array(JT),EM=new Float32Array(W*H),EC=new Uint8Array(W*H);
@@ -43,10 +42,10 @@ function rysujJaskinie(g,o){
  const wst=(s,x,y,f)=>{x=Math.round(x);y=Math.round(y);for(let b=0;b<s.h;b++)for(let a=0;a<s.w;a++){const i=b*s.w+(f?s.w-1-a:a),v=s.ix[i];if(v==255)continue;const X=x+a-(f?s.w-1-s.ax:s.ax),Y=y+b-s.ay;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;IX[j]=v;EM[j]=s.em[i]?1:0;EC[j]=0}};
  for(const z of JZ){const f=fala-z[2]*.011;if(f<=0)continue;const q=Math.max(0,1-Math.abs(f-.12)*3)*1.1+moc*.62*(aura.zyly??1)*(.65+.35*Math.sin(t*3.2-z[2]*.09));if(q>.05){const j=z[1]*W+z[0];EM[j]=q;EC[j]=1}}
  for(const r of JRU){const f=fala*1.25-.25-r[2]*.28-((r[3]+1.57+TA)%TA)/TA*.35;if(f<=0)continue;const w=r[2]==1.5?.55+.45*Math.sin(t*2+r[3]*3):.75+.25*Math.sin(t*2.4-r[2]*2);const q=Math.min(1,f*5)*Math.max(moc*w*(aura.runy??1),.16*(moc>0));const j=r[1]*W+r[0];EM[j]=Math.max(EM[j],q);EC[j]=1}
- const kaw=[];for(const s of JOD){const k=s.k,a=k/10*TA+t*.38,h=HE(0,1,rozlot),R=62+(k%3)*13,ox=Math.cos(a)*R,oy=Math.sin(a)*R*.27-46+((k*37)%60-30)*.9+Math.sin(t*1.7+k)*3,wy=Math.sin(Math.min(1,rozlot*1.2)*Math.PI)*-10;kaw.push({s:s.n,x:CX+s.x+(ox-s.x)*h+(o.drz?Math.sin(t*50+k)*o.drz:0),y:CY-4+s.y+(oy-s.y)*h+wy*(h<1?1:0),z:h>.3&&Math.sin(a)<0?0:1})}
+ const kaw=[];for(const s of JOD){if(s.k>=(o.ile??99))continue;const k=s.k,a=k/10*TA+t*.38,h=HE(0,1,rozlot),R=62+(k%3)*13,ox=Math.cos(a)*R,oy=Math.sin(a)*R*.27-46+((k*37)%60-30)*.9+Math.sin(t*1.7+k)*3,wy=Math.sin(Math.min(1,rozlot*1.2)*Math.PI)*-10;kaw.push({s:s.n,x:CX+s.x+(ox-s.x)*h+(o.drz?Math.sin(t*50+k)*o.drz:0),y:CY-4+s.y+(oy-s.y)*h+wy*(h<1?1:0),z:h>.3&&Math.sin(a)<0?0:1})}
  kaw.filter(q=>!q.z).forEach(q=>wst(q.s,q.x,q.y));
  const wid=HE(0,1,moc*1.6);
- for(const c of JK){const j=Math.round(c[1])*W+c[0];let v=c[2]*(.26+.52*wid)*(1+.16*puls*wid),e=wid*(.55+.45*wid);if(c[3]>=0){const f=pek*100-c[3];if(f>0){v=mix2(1,Math.min(1,v+.13),wid);e=1}else if(!wid)v*=.5}else if(pek>0){const f=pek*100-c[4];if(f>0){v=Math.max(v,c[2]*(.3+.3*Math.min(1,f/40)));e=Math.max(e,.45)}}
+ for(const c0 of JK){const c=o.lift?[c0[0],c0[1]-Math.round(o.lift),c0[2],c0[3],c0[4]]:c0;const j=Math.round(c[1])*W+c[0];let v=c[2]*(.26+.52*wid)*(1+.16*puls*wid),e=wid*(.55+.45*wid);if(c[3]>=0){const f=pek*100-c[3];if(f>0){v=mix2(1,Math.min(1,v+.13),wid);e=1}else if(!wid)v*=.5}else if(pek>0){const f=pek*100-c[4];if(f>0){v=Math.max(v,c[2]*(.3+.3*Math.min(1,f/40)));e=Math.max(e,.45)}}
   const fl=(c[0]*.6+c[1]-t*46)%90;if(wid>.5&&((fl+90)%90)<5)v+=.22;IX[j]=RN.indexOf('mag')*6+Math.max(0,Math.min(5,Math.floor(v*6+(by(c[0],Math.round(c[1]))-.5)*.7)));EM[j]=e>0?e:0;EC[j]=2}
  kaw.filter(q=>q.z).forEach(q=>wst(q.s,q.x,q.y));
  let lx=-999,ly=0;if(hero){const s=SPR[hero.n];wst(s,hero.x,hero.y,hero.f);lx=Math.round(hero.x)+(hero.f?-1:1)*s.fl[0];ly=Math.round(hero.y)+s.fl[1]}

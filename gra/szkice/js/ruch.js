@@ -1,3 +1,4 @@
+const mix2=(a,b,t)=>a+(b-a)*t;
 const NL=24,TA=Math.PI*2;
 const kosc=(x,y,a,l)=>[x+Math.sin(a)*l,y+Math.cos(a)*l];
 const ik=(hx,hy,fx,fy,a,b,s)=>{let d=Math.hypot(fx-hx,fy-hy);d=Math.min(d,a+b-.05);const t=Math.atan2(fx-hx,fy-hy),q=Math.acos(Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d))));return kosc(hx,hy,t+q*s,a)};
