@@ -48,7 +48,7 @@ function rysujJaskinie(g,o){
  for(const c0 of JK){const c=o.lift?[c0[0],c0[1]-Math.round(o.lift),c0[2],c0[3],c0[4]]:c0;const j=Math.round(c[1])*W+c[0];let v=c[2]*(.26+.52*wid)*(1+.16*puls*wid),e=wid*(.55+.45*wid);if(c[3]>=0){const f=pek*100-c[3];if(f>0){v=mix2(1,Math.min(1,v+.13),wid);e=1}else if(!wid)v*=.5}else if(pek>0){const f=pek*100-c[4];if(f>0){v=Math.max(v,c[2]*(.3+.3*Math.min(1,f/40)));e=Math.max(e,.45)}}
   const fl=(c[0]*.6+c[1]-t*46)%90;if(wid>.5&&((fl+90)%90)<5)v+=.22;IX[j]=RN.indexOf('mag')*6+Math.max(0,Math.min(5,Math.floor(v*6+(by(c[0],Math.round(c[1]))-.5)*.7)));EM[j]=e>0?e:0;EC[j]=2}
  kaw.filter(q=>q.z).forEach(q=>wst(q.s,q.x,q.y));
- let lx=-999,ly=0;if(hero){const s=SPR[hero.n];wst(s,hero.x,hero.y,hero.f);lx=Math.round(hero.x)+(hero.f?-1:1)*s.fl[0];ly=Math.round(hero.y)+s.fl[1]}
+ for(const e of o.extra||[])wst(e.s,e.x,e.y,e.f);let lx=-999,ly=0;if(hero){const s=SPR[hero.n];wst(s,hero.x,hero.y,hero.f);lx=Math.round(hero.x)+(hero.f?-1:1)*s.fl[0];ly=Math.round(hero.y)+s.fl[1]}
  for(let i=0;i<W*H;i++)if(JF[i]!=255){IX[i]=JF[i];EM[i]=0;EC[i]=3}
  const mig=1+Math.sin(t*13)*.035+Math.sin(t*7.3)*.04,Ik=moc*(1.05+puls*.45)+pek*.16*(1-wid),Rk=70+moc*235+puls*26,FA=[255,150,60],TE=[60,235,180];
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=y*W+x,v=IX[j],i=v%6,b=by(x,y);let c;
