@@ -1,0 +1,1 @@
+{"name":"tumannyi-lis-proba","private":true,"type":"module","scripts":{"start":"vite --open","build":"tsc && vite build --base ./","test":"node --test test/sym.test.ts","zamir":"npm run build && node pech/kadry.mjs"},"devDependencies":{"typescript":"^6.0.0","vite":"^8.0.0"}}

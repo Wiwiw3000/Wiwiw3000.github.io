@@ -1,0 +1,80 @@
+{
+ "bolotnyk": {
+  "spraitiv": 100,
+  "Mpx_povni": 6.53,
+  "Mpx_obrizani": 4.12,
+  "storinok": 2,
+  "png_KB": 971,
+  "palitra_png_KB": 707,
+  "koloriv": [
+   562,
+   438
+  ],
+  "pomylka_serednya": [
+   0.04,
+   0.03
+  ],
+  "pomylka_max": [
+   11,
+   9
+  ]
+ },
+ "lokatsiya": {
+  "spraitiv": 8,
+  "Mpx_povni": 1.66,
+  "Mpx_obrizani": 0.38,
+  "storinok": 1,
+  "png_KB": 83,
+  "palitra_png_KB": 57,
+  "koloriv": [
+   318
+  ],
+  "pomylka_serednya": [
+   0
+  ],
+  "pomylka_max": [
+   2
+  ]
+ },
+ "lis": {
+  "spraitiv": 32,
+  "Mpx_povni": 0.5,
+  "Mpx_obrizani": 0.35,
+  "storinok": 1,
+  "png_KB": 109,
+  "palitra_png_KB": 77,
+  "koloriv": [
+   429
+  ],
+  "pomylka_serednya": [
+   0.02
+  ],
+  "pomylka_max": [
+   7
+  ]
+ },
+ "baza": {
+  "spraitiv": 89,
+  "Mpx_povni": 2.5,
+  "Mpx_obrizani": 0.95,
+  "storinok": 1,
+  "png_KB": 194,
+  "palitra_png_KB": 136,
+  "koloriv": [
+   567
+  ],
+  "pomylka_serednya": [
+   0.03
+  ],
+  "pomylka_max": [
+   9
+  ]
+ },
+ "zemlya": {
+  "px": [
+   4096,
+   2048
+  ],
+  "png_KB": 2182
+ }
+}
