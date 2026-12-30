@@ -7,7 +7,7 @@ export type Bud={id:number;vyd:Vyd;i:number;j:number;r:number;riven:number;cil:n
 export type Lyud=Ahent&{id:number;vyd:number;rol:'grybnyk'|'smoloskyp';kor:number};
 export type Duh=Ahent&{ye:boolean;cil:number;pid:number};
 export type Podia={t:string;x?:number;y?:number;s?:string;n?:number};
-export type Stan={v:number;rnd:number;t:number;res:Record<Res,number>;em:{strah:number;gniv:number;spokiy:number};kz:{zemlia:number;strah:number};riven:number;zaval:number;svit:boolean;pershyi:number;prykhid:number;geroi:Ahent&{cil:string};kult:Kult[];bud:Bud[];dmk:Duh;les:Duh;lyud:Lyud[];grybCherez:number;bulyGryb:number;pryzov:number;duhKr:boolean;liudyCherez:number;liudyBuly:number;kinec:boolean;vivt:number;nid:number;zmist:string};
+export type Stan={v:number;rnd:number;t:number;res:Record<Res,number>;em:{strah:number;gniv:number;spokiy:number};kz:{zemlia:number;strah:number};riven:number;zaval:number;svit:boolean;pershyi:number;prykhid:number;geroi:Ahent&{cil:string};kult:Kult[];bud:Bud[];dmk:Duh;les:Duh;lyud:Lyud[];grybCherez:number;bulyGryb:number;pryzov:number;duhKr:boolean;liudyCherez:number;liudyBuly:number;kinec:boolean;bach?:string[];vivt:number;nid:number;zmist:string};
 export type Komanda={k:'ity';x:number;y:number}|{k:'zaval'}|{k:'krystal'}|{k:'buduy';vyd:Vyd;i:number;j:number}|{k:'pokr';id:number}|{k:'remont';id:number}|{k:'robota';r:Robota;d:number}|{k:'rosty'}|{k:'zlyty'}|{k:'rozbyty'}|{k:'zliak';id:number}|{k:'korinnia'}|{k:'vivtar'};
 const ah=(x:number,y:number):Ahent=>({x,y,px:x,py:y,livo:false,shl:[],proy:0,f:'stoyit',ch:0});
 export const HATA:[number,number]=naK(850,347),VHID=[684,322],KUPA=[742,352];
@@ -39,7 +39,7 @@ export class Hra{
   case'krystal':if(s.zaval<1)return'Спершу розчисти вхід';if(!s.svit){s.svit=true;s.pershyi=TEMP.pershyiKultystSek;this.pod('svit')}return'';
   case'buduy':{const e=this.mozhna(c.vyd);if(e)return e;const m={i:c.i,j:c.j,r:BUD[c.vyd].r};if(c.vyd==='hata'){const b=this.b('hata')!;if(b.riven)return'Вже є';this.poch(b);return''}if(!this.pole.vilno(m,s.bud))return'Тут не стане';const b:Bud={id:s.nid++,vyd:c.vyd,...m,riven:0,cil:0,zal:0,vsi:0,diry:0,rem:false};s.bud.push(b);this.poch(b);this.onovy();this.vytisny();return''}
   case'pokr':{const b=s.bud.find(b=>b.id===c.id),e=b?this.mozhnaPokr(b):'?';if(!b||e)return e;this.poch(b);return''}
-  case'remont':{const b=s.bud.find(b=>b.id===c.id);if(!b||!b.diry)return'';if(this.budova())return'Зачекай, будуємо інше';const q=this.cinaRem(b);if(!this.stane(q))return'Не вистачає ресурсів';this.platy(q);b.rem=true;b.cil=b.riven;b.vsi=b.zal=Math.max(.5,BUD[b.vyd].rv[b.riven-1].robota*D.remontR);return''}
+  case'remont':{const b=s.bud.find(b=>b.id===c.id);if(!b||!b.diry)return'';if(this.budova())return'Зачекай, будуємо інше';const q=this.cinaRem(b);if(!this.stane(q))return'Не вистачає ресурсів';this.platy(q);b.rem=true;b.cil=b.riven;b.vsi=b.zal=this.robRem(b);return''}
   case'robota':{if(c.r==='vilnyi')return'';if(c.r==='kamin'&&!this.ye('shahta'))return'';if(c.r==='pechery'&&!this.ye('shahta',2))return'Спершу відкрий печери';if(c.d>0){if(c.r!=='derevo'&&this.na(c.r)>=D.mistP)return'Тут уже повно людей';const k=s.kult.find(k=>k.rob==='vilnyi');if(!k)return'Немає вільних культистів';k.rob=c.r;k.f='novyi';k.nese=0;k.shl=[]}else{const k=s.kult.find(k=>k.rob===c.r);if(k){if(k.nese>0&&k.rob!=='vilnyi')this.dodaj(resR(k.rob),k.nese);k.rob='vilnyi';k.f='novyi';k.nese=0;k.povno=false;k.shl=[]}}return''}
   case'rosty':{if(s.riven>1)return'';if(!this.stane(D.riven2.cina)||s.em.strah<D.riven2.strah)return'Кристал ще голодний';this.platy(D.riven2.cina);s.em.strah-=D.riven2.strah;s.riven=2;const w=D.start.hvylia_rivnia2_nagoroda;this.dodaj('derevo',w.derevo);this.dodaj('kamin',w.kamin);s.liudyCherez=D.start.smoloskypy_pislia_rivnia2_hv*60;this.pod('hvylia');return''}
   case'zlyty':if(s.kz.zemlia<1||s.kz.strah<1||s.pryzov>=0||s.duhKr||s.les.ye)return'Потрібні два кристали';s.kz.zemlia--;s.kz.strah--;s.pryzov=D.pryzov*60;this.pod('zlyttia');return'';
@@ -49,15 +49,19 @@ export class Hra{
   case'vivtar':if(!this.ye('vivtar')||s.vivt>=0)return'';{const q=BUD.vivtar.rv[0];if(s.res.krystal<q.krystaliv!)return'Треба '+q.krystaliv+' простих кристалів';s.res.krystal-=q.krystaliv!;s.vivt=q.chas!*60;return''}
  }}
  mozhnaPokr(b:Bud){const q=BUD[b.vyd];if(!b.riven)return'Ще не збудовано';if(b.riven>=q.max)return'Найвищий рівень у цій версії';const n=q.rv[b.riven];if(this.s.riven<n.riven_krystala)return'Потрібен кристал рівня '+n.riven_krystala;if(b.diry)return'Спершу полагодь';if(this.budova())return'Зачекай, будуємо інше';return this.stane(n.cina)?'':'Не вистачає ресурсів'}
+ robRem(b:Bud){return Math.max(.5,BUD[b.vyd].rv[b.riven-1].robota*D.remontR)}
  cinaRem(b:Bud):Cina{const o:Cina={};for(let i=0;i<b.riven;i++)for(const k of['derevo','kamin']as const)o[k]=(o[k]||0)+Math.ceil((BUD[b.vyd].rv[i].cina[k]||0)*D.remont);return o}
  poch(b:Bud){const n=BUD[b.vyd].rv[b.riven];this.platy(n.cina);b.cil=b.riven+1;b.vsi=b.zal=n.robota;this.pod('pochatok',{x:kx(b.i,b.j),y:ky(b.i,b.j)})}
+ mozheBud(){return Math.min(D.maksBud,this.na('vilnyi'))+1}
+ sekund(b:Bud){const n=Math.min(D.maksBud,this.s.kult.filter(k=>k.f==='buduye').length)+(this.s.geroi.f==='buduye'?1:0);return b.zal*60/(n||this.mozheBud())**D.step}
+ sekZa(robota:number){return robota*60/this.mozheBud()**D.step}
  vytisny(){const s=this.s;for(const a of[s.geroi,...s.kult,...s.lyud]){if(a.shl.length){const X=a.shl.at(-2)!,Y=a.shl.at(-1)!;this.ity(a,X,Y)}}}
  bud2(b:Bud){b.riven=b.cil;b.zal=0;const x=kx(b.i,b.j),y=ky(b.i,b.j);if(b.rem){b.rem=false;b.diry=0;this.pod('polahodzheno',{x,y,s:b.vyd});return}this.pod('gotovo',{x,y,s:b.vyd,n:b.riven});const s=this.s;if(b.vyd==='hata'){s.dmk.ye=true;s.grybCherez=D.start.gribnyk_pislia_domovyka_hv*60;this.pod('domovyk',{x,y})}if(b.vyd==='shahta'&&b.riven===2){s.kz.zemlia+=D.start.persha_pechera_nagoroda.k_zemlia;s.kz.strah+=D.start.persha_pechera_nagoroda.k_strah;this.pod('pechery')}}
  krok(){const s=this.s;s.t+=TIK;this.geroi();s.kult.forEach(k=>this.kult(k));this.buduvaty();this.pryhid();this.lyudy();this.domovyk();this.lisovyk();
   const hv=TIK/60;if(s.riven>1)this.dodaj('krystal',D.krystalZaHv*hv);if(s.dmk.ye)this.em('spokiy',D.spokiy*hv);if(s.riven>1)this.em('strah',D.strahLis*hv);
   if(s.pryzov>=0&&(s.pryzov-=TIK)<=0){s.pryzov=-1;s.duhKr=true;this.pod('duhKr')}
   if(s.vivt>=0&&(s.vivt-=TIK)<=0){s.vivt=-1;s.kz.zemlia++;this.pod('vivtar')}}
- geroi(){const s=this.s,g=s.geroi,tut=this.krokom(g,46),b=this.budova();
+ geroi(){const s=this.s,g=s.geroi,tut=this.krokom(g,62),b=this.budova();
   if(g.cil==='zaval'){if(!tut)return;g.f='kopaye';g.livo=true;s.zaval=Math.min(1,s.zaval+TIK/TEMP.zavalSek);if(s.zaval>=1){const h=this.b('shahta')!;h.riven=1;s.res.derevo+=D.start.derevo;s.res.kamin+=D.start.kamin;g.cil='';g.f='stoyit';g.ch=0;this.pod('vhid',{x:VHID[0],y:VHID[1]})}return}
   if(!tut){return}
   if(g.f==='ide'&&!g.cil){g.f='stoyit';g.ch=0}

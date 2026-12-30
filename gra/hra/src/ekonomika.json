@@ -74,11 +74,11 @@
   "vogon": "Вогонь"
  },
  "start": {
-  "pochatok_hv": 3,
+  "pochatok_hv": 1,
   "derevo": 60,
   "kamin": 60,
-  "pershyi_kultyst_hv": 5,
-  "gribnyk_pislia_domovyka_hv": 2,
+  "pershyi_kultyst_hv": 1,
+  "gribnyk_pislia_domovyka_hv": 1,
   "gribnyk_strah": 25,
   "persha_pechera_nagoroda": {
    "k_zemlia": 1,
@@ -237,7 +237,7 @@
       "derevo": 30,
       "kamin": 50
      },
-     "robota": 8,
+     "robota": 5,
      "riven_krystala": 2
     },
     {
@@ -285,7 +285,7 @@
       "derevo": 20,
       "kamin": 10
      },
-     "robota": 3,
+     "robota": 1,
      "riven_krystala": 1,
      "mist": 2
     },
@@ -346,7 +346,7 @@
       "derevo": 25,
       "kamin": 25
      },
-     "robota": 4,
+     "robota": 2,
      "riven_krystala": 1,
      "mistkist": 100
     },
@@ -732,7 +732,7 @@
       "derevo": 30,
       "kamin": 25
      },
-     "robota": 5,
+     "robota": 2.5,
      "riven_krystala": 1
     }
    ]
