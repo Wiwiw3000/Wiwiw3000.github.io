@@ -48,7 +48,7 @@ function czlowiek(k,poza,p){
  let fl=null;
  if(bieg)reka(S[0]-1,-sw*C,-sw*C+1.5,.55);
  else if(str)reka(S[0]-2,-2.5,-2.9,.55);
- else if(window.WIEZ){const d=reka(S[0]-1,.5,1.5,.55);ln(d[0]-1,d[1],d[0]+1,d[1],'thatch',5);fl=d}
+ else if(window.WIEZ){const d=reka(S[0]-1,.5,1.5,.55);if(window.WIEZ==1)ln(d[0]-1,d[1],d[0]+1,d[1],'thatch',5);fl=d}
  else if(k%2==0||k==3){const d=reka(S[0]-1,k==3?.9:1,poza=='I'?2.1+Math.sin(TA*p)*.15:1.9,.55),e=kosc(d[0],d[1],2.95,10);ln(d[0]-.5,d[1]+3,e[0],e[1],'wood',4);box(e[0]-1,e[1]-1,3,3,'wood',1);fl=[Math.round(e[0]),Math.round(e[1])-1];light(fl[0],fl[1]-1,50,'#ff8a2a',.95)}
  else{const d=reka(S[0]-1,.5,1.5,.55);ln(d[0],d[1]+11,d[0]+1,d[1]-17,'wood',4);const X=Math.round(d[0]+1),Y=Math.round(d[1]-17);for(const q of[-2,0,2])ln(X+q,Y,X+q,Y-5,'stone',5);ln(X-2,Y,X+2,Y,'stone',4)}
  return fl;

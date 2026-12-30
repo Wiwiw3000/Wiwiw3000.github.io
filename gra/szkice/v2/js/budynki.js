@@ -8,7 +8,7 @@ function dom(o){const{wl,wr,h,rh,sc='wood',da='thatch',ov=1.13,gov=5,mech=.7}=o,
  for(let u=0;u<=wl;u+=5)part(ell(-u,-u*.5+1,3.4,2.4),'stone',(x,y,p)=>rnde(.4)(p));for(let u=4;u<=wr;u+=5)part(ell(u,-u*.5+1,3.4,2.4),'stone',(x,y,p)=>rnde(.5)(p));
  if(sc=='wood')for(let v=2;v<h;v+=5)part(ell(0,-v,2.6,2.4),'wood',(x,y,p)=>.78-Math.hypot(p.u,p.v)*.35);
  o.sciana&&o.sciana();
- const[rz,sz]=DACH[da];part(poly([P(-gov,0),P(wr+gov,0),P(wr+gov,ov),P(-gov,ov)]),(x,y)=>vn(x/8,(y+x*.5)/5,21)>mech?'moss':da,(x,y)=>{const c=y+x*.5,r=Math.floor(c/rz),q=x+(r&1)*(sz>>1),b=Math.floor(q/sz);return .52+(mo(c,rz)<1?-.24:mo(c,rz)<2?.08:0)+(mo(q,sz)<1&&da!='thatch'?-.14:0)+(hs(b,r,3)-.5)*.3+nz(x,y,2,.14)-(c-My)*.0022},{rim:.24});
+ if(o.bezd)return;const[rz,sz]=DACH[da];part(poly([P(-gov,0),P(wr+gov,0),P(wr+gov,ov),P(-gov,ov)]),(x,y)=>vn(x/8,(y+x*.5)/5,21)>mech?'moss':da,(x,y)=>{const c=y+x*.5,r=Math.floor(c/rz),q=x+(r&1)*(sz>>1),b=Math.floor(q/sz);return .52+(mo(c,rz)<1?-.24:mo(c,rz)<2?.08:0)+(mo(q,sz)<1&&da!='thatch'?-.14:0)+(hs(b,r,3)-.5)*.3+nz(x,y,2,.14)-(c-My)*.0022},{rim:.24});
  for(let a=-gov;a<wr+gov;a+=2){const[x,y]=P(a,ov);ln(x,y,x+(hs(a,3)-.5)*2,y+1+hs(a,4)*(da=='stone'?2:5),hs(a,5)>.5?'moss':da=='stone'?'moss':da,2+(a&1))}
  const K=P(-gov,0),A=P(-gov,ov),B=[K[0]+s2[0]*ov,K[1]+s2[1]*ov];part(limb([...K,...B],2.2,1.8),'wood',(x,y,p)=>rnde(.48)(p)+nz(x,y,2,.2));part(limb([...K,...A],2.2,1.8),'wood',(x,y,p)=>rnde(.6)(p)+nz(x,y,3,.2));
  part(limb([...P(-gov,0),...P(wr+gov,0)],2,2),'wood',(x,y,p)=>rnde(.55)(p));
