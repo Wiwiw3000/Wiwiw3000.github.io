@@ -44,7 +44,7 @@ const OBLOG={
    NZK.forEach(([x,y,k,f],i)=>{if(q<21)return;if(q<27.8)tK=Math.max(tK,bije(k,x,y,f,i*.33,1.05,[mix(x,450,.3),y-16]));else if(q<34)ludB(k,[[x,y],[500,430],[520,560],[540,700],[500,900]],64,q-29.4-i*.2)});
    NZV.forEach(([x,y,k,f],i)=>{if(q<21)return;if(q<27.6)bije(k,x,y,f,i*.37+.2,1.1,[mix(x,470,.45),y-14],'stone');else if(q<34)ludB(k,[[x,y],[530,690],[480,900]],62,q-29.4-i*.2)});
    if(q>28&&q<29.8)dymek(463,358,N1((q-28)*4)*N1((29.8-q)*4),'!');
-   const g3=G;if(g3==0)gosdom(1-SEN);else{AK('gos3_'+g3,690,765);cien(694,767,82,34,.36)}
+   const g3=G;if(g3==0)gosdom(1-SEN);else{AK('gos3_'+g3,690,765);cien(694,767,82,34,.36);if(g3<3)L.push({sy:766.1,fn:()=>{g.globalAlpha=.88;g.fillStyle='#131d2c';for(const w of[6,27,48])kolo_(677,793,w,9,13,12,(a,b)=>rk(a,b-12,.5,12));g.globalAlpha=1}})}
    podmien({kult4:{l:Kd,t:tK*1.4}});if(q>5&&q<18)swiatlo(690,775,130,'#ff9a4c',.55*sm(5,8,q));if(q>20.6&&q<31){swiatlo(465,380,110,'#ff9a4c',.55);swiatlo(470,600,90,'#ff9a4c',.45)}if(tG)podmien({gos3:{t:tG*1.6},gos3_1:{t:tG*1.6},gos3_2:{t:tG*1.6}});
    if(Kd)L=L.filter(d=>!(d.fn&&(d.sy==351||d.sy==372))&&!(Kd>1&&d.s&&(d.s===SPR.dzK0||d.s===SPR.dzK8)));
    for(const[t,x,y,w]of[[11,700,730,60],[14,690,735,80],[17.4,690,755,130],[22.6,470,320,60],[24.8,465,325,80],[27.4,463,345,125],[25.6,470,575,70]])kurz(x,y,(q-t)/(w>100?2.6:1.5),w,w>100?80:46);for(const[t,x,y]of[[11,690,740],[14,700,730],[17.4,690,740],[22.6,470,330],[24.8,460,330],[27.4,460,340]])triski(x,y,(q-t)/1.1,40,54);
