@@ -46,7 +46,7 @@ const KC=plotno(800,450);
 const kopalnia=(t,y0,kab,h=225)=>{const q=KC.getContext('2d');q.fillStyle='#070c13';q.fillRect(0,0,800,450);const seg=(a,b,off,B,rob,post,nr)=>{const s=Math.max(a,y0),e=Math.min(b,y0+h);if(e-s<1)return;const H=Math.min(B.s.h*HS,e-s+1),c=rozriz({b:B,t,y0:s-off,h:H,rob,post,nr});q.drawImage(c,0,Math.round((s-y0)*2)-(Math.round((s-off)*2)-c.y0))};
  seg(GR,GR+225,GR,HB,robHala({kab:kab-GR}),postHala,1);seg(0,GR,0,KBZ,robKop({kab,lv:4,...(kab<HY0?{hero:0}:{})}),postKop,0);seg(GR+225,HALY+225,225,KBZ,robKop({kab,lv:4}),postKop,0);return KC};const HY0=0;
 const FY=k=>pF(k)+225;
-const SCNL=[['las',18],['baza',10],['olt',13],['lab',17],['kry',18],['bag',16],['kop',18],['kon',6]];const SCN=window.STARY?SCNL:window.RUCHY?[['dom',31],['kur',14],['lab2',30.5],['kry2',38],['kon2',5]]:window.FILM5?SCEN5:SCEN6,DL2=SCN.reduce((a,b)=>a+b[1],0);window.DLUG=DL2;
+const SCNL=[['las',18],['baza',10],['olt',13],['lab',17],['kry',18],['bag',16],['kop',18],['kon',6]];const SCN=window.STARY?SCNL:window.RUCHY?[['dom',31],['kur',14],['lab2',30.5],['kry2',38],['kon2',5]]:window.FILM5?SCEN5:window.FILM6?SCEN6:SCEN7,DL2=SCN.reduce((a,b)=>a+b[1],0);window.DLUG=DL2;
 const R1=(a,b,t)=>N1((t-a)*4)*N1((b-t)*4);
 const PIE=['камінь','кристальні печери','затоплені печери','руїни','лава'];
 const SC={
