@@ -26,7 +26,7 @@ def nz(k, v):
 def cina(c):
     st = [k for k in c if k.startswith('k_')]
     o = ['%s %s' % (v, nz(k, v)) for k, v in c.items() if k not in st]
-    if len(st) == 4: o.append('по 1 кристалу кожної стихії')
+    if len(st) == 4: o.append('по %d кристали кожної стихії' % c[st[0]] if c[st[0]] > 1 else 'по 1 кристалу кожної стихії')
     return ', '.join(o) or '—'
 
 def tab(h, r):
