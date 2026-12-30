@@ -1031,10 +1031,10 @@
  },
  "napady": {
   "porig_pidozry": 40,
-  "shans_za_hv_na_100_pidozry": 0.05,
-  "pauza_mizh_napadamy_hv": 30,
+  "shans_za_hv_na_100_pidozry": 0.03,
+  "pauza_mizh_napadamy_hv": 60,
   "vypadkovi_gosti": {
-   "shans_za_hv": 0.02,
+   "shans_za_hv": 0.006,
    "chastka_liudei": 0.6
   },
   "liudei_za_rivnem_krystala": [
