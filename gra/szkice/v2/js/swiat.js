@@ -31,7 +31,7 @@ const blaski = {};
 function blask(r, c) {
   const k = r + '|' + c;
   if (blaski[k]) return blaski[k];
-  const R = Math.ceil(r), p = plotno(R * 2, R * 2), im = new ImageData(R * 2, R * 2);
+  const R = Math.max(1, Math.ceil(r)), p = plotno(R * 2, R * 2), im = new ImageData(R * 2, R * 2);
   for (let y = 0; y < R * 2; y++) for (let x = 0; x < R * 2; x++) {
     const d = Math.hypot(x - R, y - R) / R;
     if (d >= 1) continue;
