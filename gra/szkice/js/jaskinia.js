@@ -39,7 +39,7 @@ const HE=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};
 function rysujJaskinie(g,o){
  const{t,moc,pek,fala,rozlot,hero,aura={}}=o,W=JW,H=JH,im=new ImageData(W,H),D=im.data,IX=new Uint8Array(JT),EM=new Float32Array(W*H),EC=new Uint8Array(W*H);
  const puls=o.puls,Mg=RP.mag,CYK=CY-52;
- const wst=(s,x,y,f)=>{x=Math.round(x);y=Math.round(y);for(let b=0;b<s.h;b++)for(let a=0;a<s.w;a++){const i=b*s.w+(f?s.w-1-a:a),v=s.ix[i];if(v==255)continue;const X=x+a-(f?s.w-1-s.ax:s.ax),Y=y+b-s.ay;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;IX[j]=v;EM[j]=s.em[i]?1:0;EC[j]=0}};
+ const wst=(s,x,y,f)=>{x=Math.round(x);y=Math.round(y);for(let b=0;b<s.h;b++)for(let a=0;a<s.w;a++){const i=b*s.w+(f?s.w-1-a:a),v=(s.ix||dek(s))[i];if(v==255)continue;const X=x+a-(f?s.w-1-s.ax:s.ax),Y=y+b-s.ay;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;IX[j]=v;EM[j]=s.em[i]?1:0;EC[j]=0}};
  for(const z of JZ){const f=fala-z[2]*.011;if(f<=0)continue;const q=Math.max(0,1-Math.abs(f-.12)*3)*1.1+moc*.62*(aura.zyly??1)*(.65+.35*Math.sin(t*3.2-z[2]*.09));if(q>.05){const j=z[1]*W+z[0];EM[j]=q;EC[j]=1}}
  for(const r of JRU){const f=fala*1.25-.25-r[2]*.28-((r[3]+1.57+TA)%TA)/TA*.35;if(f<=0)continue;const w=r[2]==1.5?.55+.45*Math.sin(t*2+r[3]*3):.75+.25*Math.sin(t*2.4-r[2]*2);const q=Math.min(1,f*5)*Math.max(moc*w*(aura.runy??1),.16*(moc>0));const j=r[1]*W+r[0];EM[j]=Math.max(EM[j],q);EC[j]=1}
  const kaw=[];for(const s of JOD){if(s.k>=(o.ile??99))continue;const k=s.k,a=k/10*TA+t*.38,h=HE(0,1,rozlot),R=62+(k%3)*13,ox=Math.cos(a)*R,oy=Math.sin(a)*R*.27-46+((k*37)%60-30)*.9+Math.sin(t*1.7+k)*3,wy=Math.sin(Math.min(1,rozlot*1.2)*Math.PI)*-10;kaw.push({s:s.n,x:CX+s.x+(ox-s.x)*h+(o.drz?Math.sin(t*50+k)*o.drz:0),y:CY-4+s.y+(oy-s.y)*h+wy*(h<1?1:0),z:h>.3&&Math.sin(a)<0?0:1})}
@@ -49,7 +49,7 @@ function rysujJaskinie(g,o){
   const fl=(c[0]*.6+c[1]-t*46)%90;if(wid>.5&&((fl+90)%90)<5)v+=.22;IX[j]=RN.indexOf('mag')*6+Math.max(0,Math.min(5,Math.floor(v*6+(by(c[0],Math.round(c[1]))-.5)*.7)));EM[j]=e>0?e:0;EC[j]=2}
  kaw.filter(q=>q.z).forEach(q=>wst(q.s,q.x,q.y));
  for(const e of o.extra||[])wst(e.s,e.x,e.y,e.f);let lx=-999,ly=0;if(hero){const s=SPR[hero.n];wst(s,hero.x,hero.y,hero.f);lx=Math.round(hero.x)+(hero.f?-1:1)*s.fl[0];ly=Math.round(hero.y)+s.fl[1]}
- for(let i=0;i<W*H;i++)if(JF[i]!=255){IX[i]=JF[i];EM[i]=0;EC[i]=3}
+ for(const e of o.extra2||[])wst(e.s,e.x,e.y,e.f);for(let i=0;i<W*H;i++)if(JF[i]!=255){IX[i]=JF[i];EM[i]=0;EC[i]=3}
  const mig=1+Math.sin(t*13)*.035+Math.sin(t*7.3)*.04,Ik=moc*(1.05+puls*.45)+pek*.16*(1-wid),Rk=70+moc*235+puls*26,FA=[255,150,60],TE=[60,235,180];
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=y*W+x,v=IX[j],i=v%6,b=by(x,y);let c;
   const dl=Math.hypot(x-lx,(y-ly)*1.12)/(112*mig),dk=Math.hypot((x-CX)*.9,y-CYK)/Rk,A=dl<1?(1-dl)**1.5*1.25*(o.lat??1):0,K=dk<1?(1-dk)**1.35*Ik:0,fr=EC[j]==3?.35:1;
