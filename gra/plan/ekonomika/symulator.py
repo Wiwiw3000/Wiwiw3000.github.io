@@ -443,6 +443,7 @@ class Gra:
         if b['typ'] == 'vivtar_stykhii':
             k = 'k_' + b['el']
             n = sum(k in d['sumish'] for d in zh[:4]) + (1 if s.gk >= 4 else 0)
+            if s.gk < 5: n = max(n, s.E['golovnyi_krystal']['rivni'][s.gk]['cina'].get(k, 0) + (1 if s.gk >= 4 else 0))
             if s.res[k] + s.zaviaz[k] >= min(n, s.cap(k)): return
             b['vyd'] = b['el']
         else:

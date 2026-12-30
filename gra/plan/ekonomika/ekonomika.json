@@ -1,5 +1,5 @@
 {
- "versia": "0.1 пропозиція",
+ "versia": "0.2 пропозиція",
  "chas": {
   "odynycia": "хвилина активної гри",
   "oflain_ekvivalent_hv": 20,
@@ -149,8 +149,8 @@
      "krystal": 180
     },
     "emocii": {
-     "strah": 50,
-     "spokiy": 40
+     "strah": 60,
+     "spokiy": 50
     },
     "duhiv_u_lokaciah": 3,
     "shahta_riven": 2,
@@ -163,15 +163,15 @@
     "riven": 4,
     "nazva": "Висить у повітрі",
     "cina": {
-     "derevo": 400,
-     "kamin": 500,
-     "krystal": 600,
-     "travy": 80
+     "derevo": 800,
+     "kamin": 1000,
+     "krystal": 1200,
+     "travy": 160
     },
     "emocii": {
-     "strah": 110,
-     "spokiy": 110,
-     "smutok": 110
+     "strah": 300,
+     "spokiy": 300,
+     "smutok": 300
     },
     "duhiv_u_lokaciah": 7,
     "shahta_riven": 3,
@@ -184,20 +184,20 @@
     "riven": 5,
     "nazva": "Печать відкрита",
     "cina": {
-     "derevo": 1000,
-     "kamin": 1200,
-     "krystal": 1400,
-     "travy": 250,
-     "k_zemlia": 1,
-     "k_voda": 1,
-     "k_tin": 1,
-     "k_vogon": 1
+     "derevo": 3500,
+     "kamin": 4200,
+     "krystal": 4900,
+     "travy": 880,
+     "k_zemlia": 2,
+     "k_voda": 2,
+     "k_tin": 2,
+     "k_vogon": 2
     },
     "emocii": {
-     "strah": 280,
-     "spokiy": 280,
-     "smutok": 280,
-     "gniv": 280
+     "strah": 950,
+     "spokiy": 950,
+     "smutok": 950,
+     "gniv": 950
     },
     "duhiv_u_lokaciah": 12,
     "shahta_riven": 4,
@@ -251,20 +251,20 @@
     },
     {
      "cina": {
-      "derevo": 450,
-      "kamin": 600,
-      "krystal": 450
+      "derevo": 900,
+      "kamin": 1200,
+      "krystal": 900
      },
-     "robota": 110,
+     "robota": 220,
      "riven_krystala": 4
     },
     {
      "cina": {
-      "derevo": 1000,
-      "kamin": 1300,
-      "krystal": 1300
+      "derevo": 3500,
+      "kamin": 4550,
+      "krystal": 4550
      },
-     "robota": 260,
+     "robota": 780,
      "riven_krystala": 5
     }
    ]
@@ -310,21 +310,21 @@
     },
     {
      "cina": {
-      "derevo": 400,
-      "kamin": 350,
-      "krystal": 250
+      "derevo": 800,
+      "kamin": 700,
+      "krystal": 500
      },
-     "robota": 80,
+     "robota": 160,
      "riven_krystala": 4,
      "mist": 9
     },
     {
      "cina": {
-      "derevo": 800,
-      "kamin": 800,
-      "krystal": 800
+      "derevo": 2800,
+      "kamin": 2800,
+      "krystal": 2800
      },
-     "robota": 180,
+     "robota": 540,
      "riven_krystala": 5,
      "mist": 12
     }
@@ -367,27 +367,27 @@
      },
      "robota": 30,
      "riven_krystala": 3,
-     "mistkist": 400
-    },
-    {
-     "cina": {
-      "derevo": 450,
-      "kamin": 450,
-      "krystal": 250
-     },
-     "robota": 80,
-     "riven_krystala": 4,
      "mistkist": 700
     },
     {
      "cina": {
-      "derevo": 700,
-      "kamin": 750,
-      "krystal": 600
+      "derevo": 900,
+      "kamin": 900,
+      "krystal": 500
      },
      "robota": 160,
+     "riven_krystala": 4,
+     "mistkist": 2850
+    },
+    {
+     "cina": {
+      "derevo": 2450,
+      "kamin": 2600,
+      "krystal": 2100
+     },
+     "robota": 480,
      "riven_krystala": 5,
-     "mistkist": 1200
+     "mistkist": 4400
     }
    ]
   },
@@ -417,21 +417,21 @@
     },
     {
      "cina": {
-      "derevo": 350,
-      "kamin": 450,
-      "krystal": 200
+      "derevo": 700,
+      "kamin": 900,
+      "krystal": 400
      },
-     "robota": 70,
+     "robota": 140,
      "riven_krystala": 4,
      "mist": 4
     },
     {
      "cina": {
-      "derevo": 600,
-      "kamin": 900,
-      "krystal": 600
+      "derevo": 2100,
+      "kamin": 3150,
+      "krystal": 2100
      },
-     "robota": 150,
+     "robota": 450,
      "riven_krystala": 5,
      "mist": 6
     }
@@ -474,11 +474,11 @@
     },
     {
      "cina": {
-      "derevo": 400,
-      "kamin": 450,
-      "krystal": 450
+      "derevo": 800,
+      "kamin": 900,
+      "krystal": 900
      },
-     "robota": 90,
+     "robota": 180,
      "riven_krystala": 4,
      "krystaliv": 100,
      "chas": 6
@@ -523,12 +523,12 @@
     },
     {
      "cina": {
-      "derevo": 400,
-      "kamin": 400,
-      "krystal": 400,
-      "travy": 120
+      "derevo": 800,
+      "kamin": 800,
+      "krystal": 800,
+      "travy": 240
      },
-     "robota": 90,
+     "robota": 180,
      "riven_krystala": 4,
      "krystaliv": 30,
      "emocii": 40,
@@ -566,18 +566,18 @@
      },
      "robota": 40,
      "riven_krystala": 3,
-     "emocia": 160,
+     "emocia": 360,
      "krystal_vydu": 6
     },
     {
      "cina": {
-      "derevo": 450,
-      "kamin": 500,
-      "krystal": 450
+      "derevo": 900,
+      "kamin": 1000,
+      "krystal": 900
      },
-     "robota": 100,
+     "robota": 200,
      "riven_krystala": 4,
-     "emocia": 360,
+     "emocia": 1100,
      "krystal_vydu": 10
     }
    ]
@@ -614,11 +614,11 @@
     },
     {
      "cina": {
-      "derevo": 350,
-      "kamin": 600,
-      "krystal": 300
+      "derevo": 700,
+      "kamin": 1200,
+      "krystal": 600
      },
-     "robota": 90,
+     "robota": 180,
      "riven_krystala": 4,
      "nish": 12
     }
@@ -656,11 +656,11 @@
     },
     {
      "cina": {
-      "derevo": 350,
-      "kamin": 300,
-      "krystal": 200
+      "derevo": 700,
+      "kamin": 600,
+      "krystal": 400
      },
-     "robota": 60,
+     "robota": 120,
      "riven_krystala": 4,
      "poperedzhennia": 7
     }
@@ -702,12 +702,12 @@
     },
     {
      "cina": {
-      "derevo": 380,
-      "kamin": 380,
-      "krystal": 350,
-      "travy": 100
+      "derevo": 760,
+      "kamin": 760,
+      "krystal": 700,
+      "travy": 200
      },
-     "robota": 80,
+     "robota": 160,
      "riven_krystala": 4,
      "mnozhnyk": 1.5,
      "vidpochynok": 4,
@@ -739,7 +739,7 @@
   }
  },
  "shahta": {
-  "bonus_za_riven_shahty": 0.15,
+  "bonus_za_riven_shahty": 0.35,
   "poverhy": [
    {
     "id": "kamin",
@@ -786,7 +786,7 @@
     "riven": 4,
     "mist": 3,
     "dae": {
-     "krystal": 2.0,
+     "krystal": 3.0,
      "kamin": 1.0
     },
     "nebezpeka": {
@@ -801,7 +801,7 @@
     "riven": 5,
     "mist": 4,
     "dae": {
-     "krystal": 4.0
+     "krystal": 6.0
     },
     "nebezpeka": {
      "nazva": "Перегрів",
@@ -1856,5 +1856,23 @@
    "pidsvitka": "Вівтар стихії у списку будівель",
    "nagoroda": "Гравець далі грає сам"
   }
- ]
+ ],
+ "maibutnie": {
+  "stan": "не робимо зараз, лише місце під майбутнє",
+  "rivni_krystala": {
+   "vid": 6,
+   "cina_mnozhnyk": 3,
+   "chas_mnozhnyk": 2,
+   "shahta_novyi_poverh_na_riven": 1
+  },
+  "lyshok": "прості кристали після рівня 5",
+  "kudy": [
+   "рівні 6+",
+   "торг",
+   "клани",
+   "магазин",
+   "чорний ринок"
+  ],
+  "pravylo": "Не продавати те, без чого не росте кристал: емоції й кристал душі"
+ }
 }
