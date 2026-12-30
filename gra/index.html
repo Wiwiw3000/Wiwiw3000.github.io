@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Mglisty las</title>
+<meta name="claude:search" content="Grywalny szkic gry strategicznej w pikselach. Gracz buduje ukrytą bazę w ciemnym lesie: ołtarz, kopalnię, chatę Domowika i gaj Leszego, ulepsza je i stawia kryształy mgły, które gubią ludzi. Widok izometryczny jak w grach o budowaniu wioski, z dniem i nocą.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gra" aria-label="Mapa lasu"></canvas>
+<div id="start"><h1>Mglisty las</h1><p>Budzę duchy…</p></div>
+<header id="gora">
+  <div class="zasoby">
+    <span class="z"><i data-ikona="iWood"></i><b id="drewno">0</b></span>
+    <span class="z"><i data-ikona="iCry"></i><b id="krysztaly">0</b></span>
+    <span class="z"><i data-ikona="iEmo"></i><b id="emocje">0</b></span>
+  </div>
+  <div class="podejrzenie"><span>Podejrzenie</span><div class="pasek"><div id="pasekPodejrzen"></div></div></div>
+</header>
+<button id="pora" aria-label="Przejdź do następnej pory dnia"><i id="poraIkona"></i><span><b id="poraNazwa">Dzień 1</b><small id="poraCzas">0:00</small></span></button>
+<div id="cel"></div>
+<div id="komunikaty" aria-live="polite"></div>
+<div id="stawianie" hidden><button id="ok">Postaw</button><button id="anuluj">Anuluj</button></div>
+<section id="panel" hidden></section>
+<nav id="dol">
+  <button id="mniej" aria-label="Oddal">-</button><button id="wiecej" aria-label="Przybliż">+</button>
+  <button id="buduj">Buduj</button>
+</nav>
+<section id="sklep" hidden>
+  <div class="naglowek"><h2>Buduj</h2><button id="zamknijSklep" aria-label="Zamknij">x</button></div>
+  <div id="karty"></div>
+  <button id="odNowa">Nowa gra, nowa mapa</button>
+</section>
+<script src="js/eng.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/swiat.js"></script>
+<script src="js/gra.js"></script>
+</body>
+</html>
