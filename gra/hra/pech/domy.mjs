@@ -1,0 +1,11 @@
+import fs from'fs';import zlib from'zlib';import{zmen}from'./mensh.mjs';
+const src=fs.readFileSync('pech/pech.mjs','utf8'),P=2048,D='public/dani/',kus=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b)),{png,half}=new Function('zlib','Buffer',kus('const tab=','const b=await')+'return{png,half}')(zlib,Buffer);
+const A=JSON.parse(fs.readFileSync(D+'atlas.json'));const VSE=!A.domy;if(A.domy===2)throw Error('уже зменшено');A.domy=2;
+const chyt=f=>{const b=fs.readFileSync(f),w=b.readUInt32BE(16),h=b.readUInt32BE(20),L=[];for(let i=8;i<b.length;){const n=b.readUInt32BE(i);if(b.toString('latin1',i+4,i+8)==='IDAT')L.push(b.subarray(i+8,i+8+n));i+=n+12}const r=zlib.inflateSync(Buffer.concat(L)),o=Buffer.alloc(P*P*4);for(let y=0;y<h;y++){if(r[y*(w*4+1)])throw Error('фільтр '+f);r.copy(o,y*w*4,y*(w*4+1)+1,(y+1)*(w*4+1))}return o},st={},CIL={2:288,3:344};
+const zr=(n,k)=>{const[g,X,Y,w,h,ax,ay,lt]=A.k[n],B=st[g]??=chyt(`${D}a${g}_0.png`),o=Buffer.alloc(w*h*4);for(let j=0;j<h;j++){const a=((Y+j)*P+X)*4;B.copy(o,j*w*4,a,a+w*4);B.fill(0,a,a+w*4)}const z=zmen({w,h,ax,ay,lt,d:o},k);if(z.w>w||z.h>h)throw Error(n);for(let i=0;i<z.d.length;i++)if((i&3)<3)z.d[i]=Math.min(255,Math.round(z.d[i]/8)*8);for(let j=0;j<z.h;j++)z.d.copy(B,((Y+j)*P+X)*4,j*z.w*4,(j+1)*z.w*4);A.k[n]=[g,X,Y,z.w,z.h,z.ax,z.ay,z.lt.map(q=>q.map((v,i)=>i<3?Math.round(v*10)/10:v))]};
+for(const n in A.k){const m=/^(V\d|U)([23])$/.exec(n);if(m){const k=Math.min(1,(m[2]==='2'?250:288)/A.k[n][3]);if(k<.97)zr(n,k)}}
+if(VSE)for(const d in A.duhy)for(const l of[2,3]){const T=A.k[d+'T'+l];if(!T)continue;const k=Math.min(1,CIL[l]/T[3]);if(k>.97)continue;for(const p of'TP')if(A.k[d+p+l])zr(d+p+l,k);
+const m=A.duhy[d].misce[l-1];for(const i of[0,1,3])if(m[i]!=null)m[i]=Math.round(m[i]*k);console.log(d+l,k.toFixed(2))}
+for(const g in st){const v=A.storinky[g].vys,m1=half(P,P,st[g]),m2=half(P/2,P/2,m1);[[P,st[g]],[P/2,m1],[P/4,m2]].forEach(([w,b],m)=>fs.writeFileSync(`${D}a${g}_${m}.png`,png(w,v>>m,b.subarray(0,w*(v>>m)*4))))}
+fs.writeFileSync(D+'atlas.json',JSON.stringify(A));
+const G=fs.readFileSync('src/gotovi.ts','utf8'),M=Object.fromEntries(Object.entries(JSON.parse(/MISCE[^=]*=(\{.*?\});/.exec(G)[1])).map(([k])=>[k,A.duhy[k].misce]));fs.writeFileSync('src/gotovi.ts',G.replace(/(MISCE[^=]*=)\{.*?\};/,(_,a)=>a+JSON.stringify(M)+';'));console.log('сторінки',Object.keys(st).join());

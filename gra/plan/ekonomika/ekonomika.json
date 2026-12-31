@@ -144,13 +144,13 @@
     "riven": 3,
     "nazva": "Кам'яне коло",
     "cina": {
-     "derevo": 150,
-     "kamin": 200,
-     "krystal": 180
+     "derevo": 200,
+     "kamin": 250,
+     "krystal": 220
     },
     "emocii": {
-     "strah": 60,
-     "spokiy": 50
+     "strah": 90,
+     "spokiy": 80
     },
     "duhiv_u_lokaciah": 3,
     "shahta_riven": 2,
@@ -245,7 +245,7 @@
       "derevo": 30,
       "kamin": 50
      },
-     "robota": 1.8,
+     "robota": 1.5,
      "riven_krystala": 2
     },
     {
@@ -1028,7 +1028,7 @@
   "zliakaty": {
    "strah": 4,
    "gniv": 2,
-   "pidozra": 3
+   "pidozra": 1
   },
   "zlovyty": {
    "zaruchnykiv": 1,
