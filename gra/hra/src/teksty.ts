@@ -1,4 +1,5 @@
-import type{Hra}from'./sym.ts';import{KRV,SELA,DUH,type Emo,type Kri,type Res}from'./dani.ts';
+import type{Hra}from'./sym.ts';import{BUD,KRV,SELA,DUH,type Emo,type Kri,type Res}from'./dani.ts';
+const zbir=(h:Hra,c:Partial<Record<Res,number>>)=>(Object.keys(c)as Res[]).filter(k=>h.s.res[k]<c[k]!).map(k=>RESY[k][0].toLowerCase()+' '+Math.floor(h.s.res[k])+'/'+c[k]).join(', ');
 export type Krok={n?:number;t:string;p?:string;pf?:(h:Hra)=>string;c?:string;kn?:string;de?:string;vid?:'zbir2'|'hai'|'vivtar'};
 export const VSYOHO=13;
 export const KROKY:Record<number,Krok>={
@@ -30,10 +31,15 @@ export const KROKY:Record<number,Krok>={
 12:{t:'Полагодь дірки',p:'Клікни на будівлю, що димить',c:'dira',de:'[data-d=remont]'},
 18:{t:'Лісовик ловить людей',p:'Дивись, як працює коріння',c:'les'},
 16:{t:'Постав вівтар землі',p:'Він робить кристали землі',kn:'buduy',de:'[data-a="vivtar,zemlia"]'},
-160:{t:'Збери все для вівтаря',p:'Натисни + біля червоного',kn:'lyudy',vid:'vivtar'},
+160:{t:'Збери все для вівтаря',pf:h=>{const c=BUD.vivtar.rv[0].cina as Record<string,number>,b=([['derevo','derevo'],['kamin','kamin'],['krystal','pechery']]as const).some(([k,q])=>h.s.res[k]<c[k]&&!h.na(q));return!b?'Культисти вже працюють. Лякай грибників і збирай гілки':h.na('vilnyi')?'Натисни + біля червоного':'Зніми когось: мінус. Потім + біля червоного'},kn:'lyudy',vid:'vivtar'},
 161:{t:'Зачекай, вівтар будують',p:'Клікай на світлячків, буде швидше',c:'budova'},
-201:{t:'Розвідай перше село',p:'«Світ», потім клікни на село',kn:'svit',de:'[data-d=pohid]'},
-202:{t:'Дух розвідує село',p:'Глянь на нього: «Світ»',kn:'svit'},
+170:{t:'Покращ дім культистів',p:'Новим гостям ніде жити',c:'namet',de:'[data-d=pokr]'},
+171:{t:'Дім культистів росте',p:'Потім прийдуть нові люди',c:'budova'},
+229:{t:'Грибник! Налякай його',p:'Страх потрібен для духів, а чутки ведуть нових культистів',c:'gryb',de:'[data-d=hist]'},
+231:{t:'Збери все для вівтаря емоцій',pf:h=>zbir(h,BUD.emo.rv[0].cina)},
+232:{t:'Збирай прості кристали',pf:h=>zbir(h,{krystal:h.s.kz.zemlia||h.s.kz.voda||h.s.kz.tin||h.s.kz.vogon?20:60})+(h.na('pechery')?'':'. Дай людину в печери')},
+201:{t:'Розвідай нове село',p:'«Світ», потім клікни на село',kn:'svit',de:'[data-d=pohid]'},
+202:{t:'Дух пішов у село',p:'Глянь на нього: «Світ»',kn:'svit'},
 203:{t:'Здобудь емоції в селі',p:'«Світ», село, наказ і дух',kn:'svit',de:'[data-d=pohid]'},
 204:{t:'Постав вівтар емоцій',p:'Він робить кристали страху, смутку, гніву й спокою',kn:'buduy',de:'[data-a="emo,"]'},
 205:{t:'Зроби кристал землі',p:'Клікни на вівтар землі',c:'vivtar'},
@@ -50,8 +56,11 @@ export const KROKY:Record<number,Krok>={
 222:{t:'Постав лабораторію',p:'Емоціям бракує місця',kn:'buduy',de:'[data-a="lab,"]'},
 223:{t:'Покращ лабораторію',p:'Емоціям бракує місця',c:'lab',de:'[data-d=pokr]'},
 224:{t:'Виклич більше духів',pf:h=>`Удома ${h.s.duhy.length} з ${KRV[h.s.riven].duhiv_u_lokaciah}. Кристали роблять вівтарі`},
-225:{t:'Збільш склад',p:'Для кристала треба більше місця'},
+225:{t:'Постав склад',p:'Ресурсам нікуди класти',kn:'buduy',de:'[data-a="sklad"]'},
+233:{t:'Покращ склад',p:'Ресурсам нікуди класти',c:'sklad',de:'[data-d=pokr]'},
 226:{t:'Збирай на новий рівень кристала',pf:h=>{const q=KRV[h.s.riven],o:string[]=[];for(const k in q.cina){const a=Math.floor(h.maie(k));if(a<q.cina[k as Res]!)o.push((k.startsWith('k_')?KRN[k.slice(2)as Kri]:RESY[k][0]).toLowerCase()+' '+a+'/'+q.cina[k as Res])}for(const k in q.emocii){const a=Math.floor(h.s.em[k as Emo]);if(a<q.emocii[k as Emo]!)o.push(EMN[k as Emo]+' '+a+'/'+q.emocii[k as Emo])}return o.join(', ')}},
+234:{t:'Дай роботу вільним людям',p:'«Люди», потім плюс',kn:'lyudy',de:'#panel .rob [data-a$=",1"]'},
+235:{t:'Зачекай, будуємо',p:'Клікай на світлячків, буде швидше',c:'budova'},
 230:{t:'Печать відкрита. Ліс твій',pf:h=>`Духів ${h.s.duhy.length} з ${Object.keys(DUH).length}, сіл ${SELA.filter(w=>h.s.sela[w.id].vid).length} з 6`}};
 export const KRN:Record<Kri,string>={zemlia:'Земля',voda:'Вода',tin:'Тінь',vogon:'Вогонь',strah:'Страх',smutok:'Смуток',gniv:'Гнів',spokiy:'Спокій',dusha:'Душа'};
 export const EMN:Record<Emo,string>={strah:'страху',smutok:'смутку',gniv:'гніву',spokiy:'спокою'};

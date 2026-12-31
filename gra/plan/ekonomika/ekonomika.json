@@ -459,11 +459,11 @@
    "rivni": [
     {
      "cina": {
-      "derevo": 40,
-      "kamin": 60,
+      "derevo": 30,
+      "kamin": 40,
       "krystal": 15
      },
-     "robota": 2.4,
+     "robota": 1.8,
      "riven_krystala": 2,
      "krystaliv": 60,
      "chas": 5
@@ -509,7 +509,7 @@
       "kamin": 50,
       "krystal": 15
      },
-     "robota": 2.4,
+     "robota": 1.8,
      "riven_krystala": 2,
      "krystaliv": 20,
      "emocii": 40,
@@ -560,7 +560,7 @@
       "kamin": 60,
       "krystal": 10
      },
-     "robota": 2.4,
+     "robota": 1.8,
      "riven_krystala": 2,
      "emocia": 60,
      "krystal_vydu": 3
@@ -605,7 +605,7 @@
       "derevo": 40,
       "kamin": 90
      },
-     "robota": 2.4,
+     "robota": 1.8,
      "riven_krystala": 2,
      "nish": 4
     },
@@ -647,7 +647,7 @@
       "derevo": 60,
       "kamin": 40
      },
-     "robota": 2.4,
+     "robota": 1.8,
      "riven_krystala": 2,
      "poperedzhennia": 3
     },
