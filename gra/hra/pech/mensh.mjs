@@ -1,0 +1,10 @@
+export const VYS={huh:56,kic:76,dmk:80,kik:84,puk:88,blu:90,hug:92,rus:94,yuk:94,sat:94,ban:96,per:100,mar:102,gor:108,dra:108,wol:112,bol:112,ten:112,fen:112,les:124,cer:132,gol:134,viy:136,chu:150};
+const lum=(r,g,b)=>r*.3+g*.59+b*.11;
+export const zmen=(s,k)=>{const l=Math.ceil(s.ax*k),t=Math.ceil(s.ay*k),W=l+Math.ceil((s.w-s.ax)*k),H=t+Math.ceil((s.h-s.ay)*k),u=Buffer.alloc(W*H*4),d=s.d,r=1/k;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=s.ax+(x-l)*r,Y=s.ay+(y-t)*r,j=(y*W+x)*4,q=[0,0,0],z=[0,0,0];let n=0,e=0;for(let b=Math.max(0,Math.floor(Y));b<Math.min(s.h,Y+r);b++)for(let a=Math.max(0,Math.floor(X));a<Math.min(s.w,X+r);a++){const w=(Math.min(a+1,X+r)-Math.max(a,X))*(Math.min(b+1,Y+r)-Math.max(b,Y)),i=(b*s.w+a)*4;if(w<1e-6||!d[i+3])continue;n+=w;const E=d[i+3]<200;if(E)e+=w;for(let c=0;c<3;c++)(E?z:q)[c]+=d[i+c]*w}
+  if(n<r*r*.5)continue;const E=e*2>=n;for(let c=0;c<3;c++)u[j+c]=E?z[c]/e:q[c]/(n-e);u[j+3]=E?128:255}
+ const o=Buffer.from(u),ye=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&u[(y*W+x)*4+3]>0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=(y*W+x)*4;if(!u[j+3])continue;let n=0,g=0,kr=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(ye(x+a,y+b)){const i=((y+b)*W+x+a)*4;g+=lum(u[i],u[i+1],u[i+2]);n++}else kr=1;if(!n){o.fill(0,j,j+4);continue}const L=lum(u[j],u[j+1],u[j+2]);let f=1+Math.max(-.35,Math.min(.35,(L-g/n)/Math.max(18,L)*.8));if(kr&&u[j+3]===255)f*=Math.min(1,L>40?.62:.85);for(let c=0;c<3;c++)o[j+c]=Math.max(0,Math.min(255,u[j+c]*f))}
+ let a=W,b=H,c=-1,v=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(o[(y*W+x)*4+3]){a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);v=Math.max(v,y)}const w=c-a+1,h=v-b+1,p=Buffer.alloc(w*h*4);for(let y=0;y<h;y++)o.copy(p,y*w*4,((y+b)*W+a)*4,((y+b)*W+a+w)*4);
+ return{...s,w,h,ax:l-a,ay:t-b,lt:s.lt.map(q=>[q[0]*k,q[1]*k,q[2]*Math.sqrt(k),q[3],q[4]*.5,...q.slice(5)]),d:p}};
+const PLYV={ban:40,mar:40,yuk:36,per:38,fen:38,hug:34,blu:36,bol:26,huh:14,gor:24,rus:16};
+export const zmMeta=(m,k,d)=>({...m,krok:PLYV[d]??m.krok*k,leti:Math.round(m.leti*k),cien:m.cien.map(v=>Math.round(v*k*10)/10),mas:k});

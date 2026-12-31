@@ -467,7 +467,7 @@
      "robota": 1.8,
      "riven_krystala": 2,
      "krystaliv": 60,
-     "chas": 5
+     "chas": 3.5
     },
     {
      "cina": {
@@ -514,7 +514,7 @@
      "riven_krystala": 2,
      "krystaliv": 20,
      "emocii": 40,
-     "chas": 4
+     "chas": 3
     },
     {
      "cina": {
@@ -909,7 +909,7 @@
     "typ": "мале",
     "riven_krystala": 1,
     "doroga": 2,
-    "emocii": 16
+    "emocii": 24
    },
    {
     "id": "kamianka",
@@ -917,7 +917,7 @@
     "typ": "мале",
     "riven_krystala": 2,
     "doroga": 3,
-    "emocii": 18
+    "emocii": 24
    },
    {
     "id": "suhyi_yar",
@@ -925,7 +925,7 @@
     "typ": "мале",
     "riven_krystala": 3,
     "doroga": 5,
-    "emocii": 22
+    "emocii": 26
    },
    {
     "id": "zabolottia",
@@ -961,8 +961,8 @@
   "dii": {
    "rozvidka": {
     "nazva": "Розвідати",
-    "emocia": null,
-    "mnozhnyk": 0,
+    "emocia": "strah",
+    "mnozhnyk": 0.5,
     "pidozra": 1,
     "vira": 0,
     "z_rivnia": 1
@@ -992,7 +992,7 @@
     "z_rivnia": 2
    },
    "dratuvaty": {
-    "nazva": "Роздратувати",
+    "nazva": "Розсердити",
     "emocia": "gniv",
     "mnozhnyk": 1.0,
     "pidozra": 12,
