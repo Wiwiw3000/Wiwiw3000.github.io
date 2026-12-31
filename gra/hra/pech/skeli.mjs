@@ -1,0 +1,31 @@
+import fs from'fs';import vm from'vm';import zlib from'zlib';
+const E=fs.readFileSync((process.argv[2]||'../v2')+'/js/eng.js','utf8'),src=fs.readFileSync('pech/pech.mjs','utf8'),kus=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b)),{png,half}=new Function('zlib','Buffer',kus('const tab=','const b=await')+'return{png,half}')(zlib,Buffer);
+const K=`
+RP.skel=['080c14','121a25','1e2a37','2f3f4d','4a5d68','7c9294'].map(s=>hx('#'+s));
+const nz=(x,y,s,k)=>(hs(Math.round(x*2),Math.round(y*2),s+50)-.5)*k;
+const vor=(s,cx,cy,n)=>{const P=[];for(let i=0;i<n;i++)P.push([(hs(i,s)-.5)*cx,-hs(i,s+1)*cy+8,hs(i,s+2)-.5]);return(x,y)=>{let a=1e9,b=1e9,q;for(const p of P){const d=(x-p[0])**2+((y-p[1])*.58)**2;if(d<a){b=a;a=d;q=p}else if(d<b)b=d}return[Math.sqrt(b)-Math.sqrt(a),q]}};
+const rvana=(P,s,k=2.2)=>{const o=[];P.forEach((a,i)=>{const b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/9));for(let j=0;j<n;j++){const t=j/n,q=j?k:0;o.push([a[0]+(b[0]-a[0])*t+(hs(i,j,s)-.5)*q*2,a[1]+(b[1]-a[1])*t+(hs(j,i,s+3)-.5)*q*2])}});return o};
+const stovp=(x,y,w,h,s,o={})=>{const j=(i,k)=>(hs(i,s,7)-.5)*k,r=w*(o.hr??.06),V=vor(s,w*1.7,h+30,Math.round(w*h/95)),A=[x-w*.4+j(1,w*.16),y-h+w*.1+j(2,w*.34)],B=[x+r*.4+j(3,w*.4),y-h-w*.16+j(4,w*.3)],C=[x+w*.38+j(5,w*.16),y-h+w*.04+j(6,w*.36)],D=[x+r+j(12,w*.2),y-h+w*.24+j(7,w*.16)],bl=w*.54,br=w*.54;
+ const T=(sv,sd)=>(X,Y)=>{const[e,q]=V(X-x,Y-y);const sh=Math.sin((Y+X*.12*sd+vn(X/7,Y/5,s)*7)*.55);return sv+q[2]*.24+(X-x-q[0])*.011-(Y-y-q[1])*.009+(e<.8?-.24:e<1.7?-.08:e<2.8?.05:0)+(sh>.86?-.09:sh<-.9?.05:0)+nz(X,Y,s,.14)-Math.max(0,(Y-y)/h+.35)*.12};
+ const M=(k)=>(X,Y)=>{const u=(Y-(y-h))/h;return vn(X/6,Y/9,s+9)-u*.42+(u>.86?.42:0)>k?'moss':'skel'};
+ part(poly([A,B,C,[C[0]-1,y-h*.3],[A[0]+1,y-h*.3]]),'moss',(X,Y)=>.3+nz(X,Y,s,.2));
+ part(poly(rvana([A,D,[x+r+j(8,3),y+w*.22],[x-w*.2,y+w*.16],[x-bl,y-w*.02],[x-bl-j(9,3),y-h*.5]],s)),M(.66),T(.3,-1),{rim:.12});
+ part(poly(rvana([D,C,[x+br+j(10,4),y-h*.45],[x+br,y-w*.05],[x+w*.28,y+w*.17],[x+r+j(8,3),y+w*.22]],s+1)),M(.72),T(.52,1),{rim:.26});
+ const G=poly(rvana([A,B,C,D],s+2,3.4));part(G,(X,Y)=>vn(X/5,Y/3,s+4)>.4?'moss':'skel',(X,Y)=>.5+nz(X,Y,s,.3)+vn(X/3,Y/2,s)*.2-.1,{rim:.2});
+ for(let i=0;i<w*.8;i++){const t=hs(i,s,21),lv=i&1,X=lv?A[0]+(D[0]-A[0])*t:D[0]+(C[0]-D[0])*t,Y=lv?A[1]+(D[1]-A[1])*t:D[1]+(C[1]-D[1])*t,l=2+hs(i,s,22)**2*(o.mo??13);for(let k=0;k<l;k+=.5)px(X+Math.sin(k*.5+i)*.5,Y+k,'moss',k>l-1.5?1:lv?2:3+(hs(i,k|0,3)>.6?1:0))}};
+const valun=(x,y,a,b,s)=>{part(ell(x,y-b*.6,a,b),(X,Y,p)=>p.v<-.25&&vn(X/4,Y/3,s)>.42?'moss':'skel',(X,Y,p)=>rnde(.42,.34)(p)+(vn(X/3,Y/3,s+2)-.5)*.3+nz(X,Y,s,.12),{rim:.2})};
+const trav=(x,y,n,w,s)=>{for(let i=0;i<n;i++){const X=x+(hs(i,s,31)-.5)*w,h=3+hs(i,s,32)*6,k=(hs(i,s,33)-.5)*5;for(let t=0;t<=1;t+=.08)px(X+k*t*t,y+(hs(i,s,34)-.5)*5-h*t,'moss',1+Math.floor(t*3.4))}};
+const paporot=(x,y,s)=>{for(let i=0;i<7;i++){const a=-2.9+i*.44,l=8+hs(i,s,41)*5;for(let t=0;t<=1;t+=.05){const X=x+Math.cos(a)*l*t,Y=y+Math.sin(a)*l*t*.9+t*t*5;px(X,Y,'fir',3);if(t>.2)for(let k=1;k<(1-t)*4+1;k++){px(X-k*.5,Y+k*.6,'fir',4);px(X+k*.5,Y+k*.6,'fir',i>3?5:3)}}}};
+const hryb=(x,y,s)=>{ln(x,y,x,y-3*s,'bone',3);part(ell(x,y-3.4*s,2.6*s,1.7*s),'red',(X,Y,p)=>rnde(.55)(p));px(x-1,y-4*s,'bone',5);px(x+1.2,y-3.5*s,'bone',5)};
+const runa=(x,y,s)=>{for(let a=0;a<11;a+=.12){const r=s*(1-a/12.5);px(x+Math.cos(a)*r,y+Math.sin(a)*r*1.1,'mag',a<3?1:2,1)}for(const[u,v]of[[-1.6,.2],[1.6,.4],[0,-1.9]])ln(x+u*s,y+v*s,x+u*s,y+v*s+s*.6,'mag',1,1)};
+sprite('skA',150,184,78,158,()=>{stovp(-34,-12,40,78,3);stovp(6,-16,46,126,11,{mo:18});stovp(36,-8,34,88,23);stovp(-52,2,24,40,31);stovp(-14,6,40,92,43,{hr:.1,mo:16});stovp(24,8,34,54,57,{hr:-.1});stovp(50,6,22,28,61);
+ runa(-1,-46,5);valun(-40,12,10,7,1);valun(-56,10,6,4,2);valun(8,17,9,6,4);valun(44,14,8,5,5);valun(34,17,4,3,6);trav(-10,15,34,110,7);paporot(-28,14,3);paporot(58,8,5);hryb(-48,14,1);hryb(-44,16,.7)});
+sprite('skB',156,166,76,140,()=>{stovp(30,-14,42,82,71);stovp(-10,-16,46,104,83,{mo:17});stovp(-40,-6,32,72,91,{hr:.15});stovp(54,0,28,48,97);stovp(12,6,42,70,103,{hr:-.06,mo:15});stovp(-26,8,30,42,111);stovp(40,10,24,28,113);
+ runa(3,-34,4.4);valun(-48,12,9,6,8);valun(-10,18,10,7,9);valun(58,12,8,6,10);valun(26,18,6,4,11);trav(0,16,34,118,17);paporot(-36,14,13);paporot(48,16,15);hryb(18,19,1);hryb(23,20,.7)});
+sprite('skC',116,96,58,78,()=>{stovp(-22,-8,34,48,121);stovp(12,-10,38,62,127,{mo:14});stovp(36,0,24,32,131);stovp(-6,6,32,36,137,{hr:.1});stovp(-40,4,18,20,139);valun(18,13,9,6,21);valun(-24,13,7,5,22);valun(44,12,6,4,23);trav(0,12,26,90,27);paporot(32,12,25)});
+sprite('skD',96,78,48,62,()=>{stovp(14,-6,32,44,151);stovp(-14,-4,30,30,157,{hr:-.05});stovp(2,6,24,20,163);valun(-30,8,9,6,31);valun(28,9,8,6,32);valun(-10,13,6,4,33);trav(0,10,22,76,37);hryb(-22,12,1)});
+sprite('skE',66,40,33,28,()=>{valun(-6,-2,15,11,41);valun(13,0,11,8,42);valun(-18,3,8,6,43);valun(2,6,9,6,44);valun(20,6,5,4,45);trav(0,6,18,54,47)});
+OUT=['skA','skB','skC','skD','skE'].map(n=>{const s=SPR[n];let a=s.w,b=s.h,c=-1,d=-1;for(let i=0;i<s.al.length;i++)if(s.al[i]){const x=i%s.w,y=i/s.w|0;a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}const w=c-a+1,h=d-b+1,o=new Uint8Array(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y+b)*s.w+x+a,j=(y*w+x)*4;if(!s.al[i])continue;for(let k=0;k<3;k++)o[j+k]=Math.min(255,Math.round(s.buf[i*3+k]));o[j+3]=s.em[i]?128:255}return{n,w,h,ax:s.ax-a,ay:s.ay-b,o,kr:[a,b,s.w-1-c,s.h-1-d]}});`;
+const C={Math,console,Float32Array,Uint8Array,Map,OUT:null};vm.runInNewContext(E+K.replace('OUT=','globalThis.OUT='),C);const L=C.OUT;
+const P=2048,Hm=Math.max(...L.map(s=>s.h)),H=Hm+7&~3,B=Buffer.alloc(P*H*4),k={};let x=0;for(const s of L){const o=Buffer.from(s.o);for(let j=0;j<s.h;j++)o.copy(B,(j*P+x)*4,j*s.w*4,(j+1)*s.w*4);k[s.n]=[x,s.w,s.h,s.ax,s.ay];console.log(s.n,s.w,s.h,s.ax,s.ay,'поля',s.kr.join());x+=(s.w+7)&~3}
+const T=process.argv[3]||'../sk';fs.mkdirSync(T,{recursive:true});const m1=half(P,H,B),m2=half(P/2,H/2,m1);[[P,H,B],[P/2,H/2,m1],[P/4,H/4,m2]].forEach(([w,h,b],m)=>fs.writeFileSync(`${T}/${m}.png`,png(w,h,b)));fs.writeFileSync(T+'/k.json',JSON.stringify({H,k}));

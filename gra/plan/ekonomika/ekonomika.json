@@ -209,7 +209,8 @@
   ]
  },
  "kultysty": {
-  "prykhid_kozhni_hv": 1.5,
+  "prykhid_kozhni_hv": 0.75,
+  "na_starti": 3,
   "maks_na_budovi": 4,
   "stepin_robotnykiv": 0.8,
   "rubka_dereva_za_hv": 6,
@@ -219,7 +220,7 @@
    "treba": 100,
    "krystal_vyris": 100,
    "vidbyly_napad": 100,
-   "nalyakaly": 35
+   "nalyakaly": 50
   }
  },
  "budivli": {
@@ -294,7 +295,7 @@
      },
      "robota": 1,
      "riven_krystala": 1,
-     "mist": 2
+     "mist": 3
     },
     {
      "cina": {
@@ -303,7 +304,7 @@
      },
      "robota": 2.5,
      "riven_krystala": 2,
-     "mist": 4
+     "mist": 5
     },
     {
      "cina": {
@@ -313,7 +314,7 @@
      },
      "robota": 30,
      "riven_krystala": 3,
-     "mist": 6
+     "mist": 7
     },
     {
      "cina": {
