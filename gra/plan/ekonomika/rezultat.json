@@ -69,38 +69,38 @@
   },
   "duhiv_3": {
    "nazva": "3 духи в локаціях",
-   "rozumnyi": 58,
-   "povilnyi": 139,
-   "efektyvnyi": 58
+   "rozumnyi": 61,
+   "povilnyi": 151,
+   "efektyvnyi": 61
   },
   "kr3": {
    "nazva": "Головний кристал рівень 3",
-   "rozumnyi": 58,
-   "povilnyi": 144,
-   "efektyvnyi": 58
+   "rozumnyi": 61,
+   "povilnyi": 162,
+   "efektyvnyi": 61
   },
   "shahta_3": {
    "nazva": "Шахта рівень 3",
    "rozumnyi": 102,
-   "povilnyi": 151,
+   "povilnyi": 189,
    "efektyvnyi": 102
   },
   "dim_zaruchnykiv_3": {
    "nazva": "Дім заручників",
-   "rozumnyi": 127,
-   "povilnyi": 201,
-   "efektyvnyi": 131
+   "rozumnyi": 130,
+   "povilnyi": 226,
+   "efektyvnyi": 136
   },
   "duhiv_7": {
    "nazva": "7 духів",
-   "rozumnyi": 117,
-   "povilnyi": 361,
-   "efektyvnyi": 119
+   "rozumnyi": 128,
+   "povilnyi": 373,
+   "efektyvnyi": 127
   },
   "kr4": {
    "nazva": "Головний кристал рівень 4",
-   "rozumnyi": 225,
-   "povilnyi": 648,
+   "rozumnyi": 227,
+   "povilnyi": 654,
    "efektyvnyi": 227
   },
   "shahta_4": {
@@ -111,52 +111,52 @@
   },
   "znah_dusha": {
    "nazva": "Перший кристал душі",
-   "rozumnyi": 398,
-   "povilnyi": 751,
-   "efektyvnyi": 405
+   "rozumnyi": 415,
+   "povilnyi": 767,
+   "efektyvnyi": 406
   },
   "lok_riv3": {
    "nazva": "Перша локація рівня 3",
-   "rozumnyi": 922,
-   "povilnyi": 963,
-   "efektyvnyi": 639
+   "rozumnyi": 946,
+   "povilnyi": 969,
+   "efektyvnyi": 860
   },
   "duhiv_12": {
    "nazva": "12 духів",
-   "rozumnyi": 368,
-   "povilnyi": 775,
-   "efektyvnyi": 334
+   "rozumnyi": 378,
+   "povilnyi": 799,
+   "efektyvnyi": 355
   },
   "kr5": {
    "nazva": "Головний кристал рівень 5",
-   "rozumnyi": 632,
-   "povilnyi": 1866,
-   "efektyvnyi": 619
+   "rozumnyi": 641,
+   "povilnyi": 1848,
+   "efektyvnyi": 623
   },
   "duhiv_24": {
    "nazva": "Усі 24 духи",
-   "rozumnyi": 638,
-   "povilnyi": 1926,
-   "efektyvnyi": 631
+   "rozumnyi": 647,
+   "povilnyi": 1909,
+   "efektyvnyi": 633
   },
   "vse3": {
    "nazva": "Усі локації рівня 3",
-   "rozumnyi": 1351,
-   "povilnyi": 2243,
+   "rozumnyi": 1365,
+   "povilnyi": 2230,
    "efektyvnyi": 1261
   }
  },
  "pokaznyky": {
   "kr5_naigirshyi": {
    "nazva": "Рівень 5: найдовша гра, год",
-   "rozumnyi": 11.4,
-   "povilnyi": 33.0,
-   "efektyvnyi": 10.8
+   "rozumnyi": 11.7,
+   "povilnyi": 33.4,
+   "efektyvnyi": 10.5
   },
   "dniv": {
    "nazva": "Рівень 5: ігрових днів, 2 сесії на день",
-   "rozumnyi": 7.0,
-   "povilnyi": 37.3,
+   "rozumnyi": 7.1,
+   "povilnyi": 37.0,
    "efektyvnyi": 6.9
   },
   "ne_dijshly": {
@@ -173,9 +173,9 @@
   },
   "pauza_1h": {
    "nazva": "Найдовше без жодної дії, перша година, хв",
-   "rozumnyi": 7,
+   "rozumnyi": 6,
    "povilnyi": 6,
-   "efektyvnyi": 7
+   "efektyvnyi": 6
   },
   "pauza_1h_pry": {
    "nazva": "Найдовше без нового, перша година, хв",
@@ -186,32 +186,32 @@
   "pauza_dali": {
    "nazva": "Найдовше без дії до рівня 5, хв",
    "rozumnyi": 11,
-   "povilnyi": 60,
-   "efektyvnyi": 21
+   "povilnyi": 48,
+   "efektyvnyi": 19
   },
   "pauza_dali_pry": {
    "nazva": "Найдовше без нового до рівня 5, хв",
-   "rozumnyi": 87,
-   "povilnyi": 816,
-   "efektyvnyi": 62
+   "rozumnyi": 81,
+   "povilnyi": 780,
+   "efektyvnyi": 55
   },
   "napadiv": {
    "nazva": "Нападів за гру (медіана)",
-   "rozumnyi": 11,
-   "povilnyi": 17,
+   "rozumnyi": 10,
+   "povilnyi": 16,
    "efektyvnyi": 10
   },
   "peremog": {
    "nazva": "  відбито повністю, %",
-   "rozumnyi": 90,
-   "povilnyi": 94,
+   "rozumnyi": 89,
+   "povilnyi": 93,
    "efektyvnyi": 89
   },
   "porazok": {
    "nazva": "  поразка, %",
-   "rozumnyi": 0,
+   "rozumnyi": 1,
    "povilnyi": 0,
-   "efektyvnyi": 0
+   "efektyvnyi": 1
   },
   "zagynulo": {
    "nazva": "Культистів загинуло (медіана)",
@@ -221,151 +221,151 @@
   },
   "pryzoviv": {
    "nazva": "Призовів за гру (медіана)",
-   "rozumnyi": 32,
+   "rozumnyi": 29,
    "povilnyi": 31,
    "efektyvnyi": 31
   },
   "zaruchnykiv": {
    "nazva": "Заручників стало культистами (медіана)",
-   "rozumnyi": 9,
-   "povilnyi": 14,
-   "efektyvnyi": 8
+   "rozumnyi": 8,
+   "povilnyi": 13,
+   "efektyvnyi": 9
   }
  },
  "ekonomika": {
   "derevo": {
    "rozumnyi": [
-    26766,
-    23564,
+    26679,
+    23424,
     2
    ],
    "povilnyi": [
-    37530,
-    33580,
-    40
+    37568,
+    33618,
+    39
    ],
    "efektyvnyi": [
-    24777,
-    22775,
+    24384,
+    22786,
     2
    ]
   },
   "kamin": {
    "rozumnyi": [
-    28693,
-    25977,
+    28586,
+    25975,
     2
    ],
    "povilnyi": [
-    39291,
-    36041,
-    63
+    39342,
+    36092,
+    62
    ],
    "efektyvnyi": [
-    26888,
-    25241,
+    26798,
+    25176,
     2
    ]
   },
   "krystal": {
    "rozumnyi": [
-    26832,
-    24222,
+    26576,
+    24004,
     5
    ],
    "povilnyi": [
-    36060,
-    33450,
+    35954,
+    33344,
     68
    ],
    "efektyvnyi": [
-    25975,
-    23728,
+    25943,
+    23926,
     3
    ]
   },
   "travy": {
    "rozumnyi": [
-    2485,
-    2254,
+    2409,
+    2253,
     0
    ],
    "povilnyi": [
-    11164,
-    4965,
-    9
+    11067,
+    4947,
+    8
    ],
    "efektyvnyi": [
-    2643,
-    2579,
+    2556,
+    2396,
     0
    ]
   },
   "strah": {
    "rozumnyi": [
-    1579,
-    1570,
+    1583,
+    1560,
     0
    ],
    "povilnyi": [
-    1720,
-    1570,
+    1750,
+    1600,
     0
    ],
    "efektyvnyi": [
-    1585,
-    1530,
+    1575,
+    1520,
     0
    ]
   },
   "smutok": {
    "rozumnyi": [
-    1497,
+    1500,
     1490,
     0
    ],
    "povilnyi": [
-    1511,
+    1493,
     1490,
     0
    ],
    "efektyvnyi": [
-    1504,
-    1490,
+    1533,
+    1530,
     0
    ]
   },
   "gniv": {
    "rozumnyi": [
-    1281,
+    1286,
     1270,
     0
    ],
    "povilnyi": [
-    1318,
+    1283,
     1270,
     0
    ],
    "efektyvnyi": [
-    1290,
-    1270,
+    1246,
+    1230,
     0
    ]
   },
   "spokiy": {
    "rozumnyi": [
-    1690,
-    1540,
+    1720,
+    1530,
     0
    ],
    "povilnyi": [
-    1559,
-    1540,
+    1589,
+    1570,
     0
    ],
    "efektyvnyi": [
-    1610,
-    1500,
+    1692,
+    1570,
     0
    ]
   }
@@ -373,73 +373,73 @@
  "kinets": {
   "derevo": {
    "rozumnyi": [
-    72743,
-    63472
+    72089,
+    63521
    ],
    "povilnyi": [
-    65590,
-    58090
+    65751,
+    58218
    ],
    "efektyvnyi": [
-    64527,
-    61392
+    64438,
+    61451
    ]
   },
   "kamin": {
    "rozumnyi": [
-    77026,
-    68750
+    77003,
+    68800
    ],
    "povilnyi": [
-    69190,
-    61999
+    69381,
+    62194
    ],
    "efektyvnyi": [
-    68675,
-    65600
+    68616,
+    65662
    ]
   },
   "krystal": {
    "rozumnyi": [
-    78740,
-    61480
+    78849,
+    61589
    ],
    "povilnyi": [
-    68762,
-    56825
+    69120,
+    56754
    ],
    "efektyvnyi": [
-    76401,
-    59588
+    76549,
+    59451
    ]
   },
   "travy": {
    "rozumnyi": [
-    7600,
-    7303
+    7618,
+    7297
    ],
    "povilnyi": [
-    12930,
-    7380
+    12915,
+    7364
    ],
    "efektyvnyi": [
-    7981,
-    7469
+    7989,
+    7378
    ]
   }
  },
  "najgirshyi": {
-  "remont": 14,
-  "riven4": 277,
-  "pauza": 11
+  "remont": 15,
+  "riven4": 228,
+  "pauza": 9
  },
  "bez_vylazok": {
   "riven": 4,
   "chas": 7200,
   "vihy": {
    "kr2": 7,
-   "kr3": 1532,
-   "kr4": 5897
+   "kr3": 1523,
+   "kr4": 6521
   }
  },
  "biy": {
@@ -769,5 +769,5 @@
    "naigirshe": 1
   }
  },
- "vidbytok": "b3c6c46036eaddeeef1851b9764c3ffff1c08b5b80239d3b48aec1459592b53c"
+ "vidbytok": "d43ee227dc960ba48888a6b284814b97254b5502ab31683ad216b40fbd77fe83"
 }
