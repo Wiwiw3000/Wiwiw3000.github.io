@@ -1,0 +1,15 @@
+import fs from'fs';import zlib from'zlib';
+const src=fs.readFileSync('pech/pech.mjs','utf8'),P=2048;
+const kus=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
+const{png,half}=new Function('zlib','Buffer',kus('const tab=','const b=await')+'return{png,half}')(zlib,Buffer);
+const D='public/dani/',A=JSON.parse(fs.readFileSync(D+'atlas.json'));if(A.baza==null)A.baza=A.storinky.length;else{A.storinky.length=A.baza;for(const k in A.k)if(A.k[k][0]>=A.baza)delete A.k[k]}
+const beztakyh=new Set(Object.keys(A.k)),ikony=process.argv[2]!=='bez',meta={};
+const L=[];for(const f of fs.readdirSync('syr').filter(f=>/^(b|c|m_[a-z0-9]+)\.json$/.test(f)).sort()){const g=f.slice(0,-5),B=fs.readFileSync(`syr/${g}.bin`);if(g.startsWith('m_'))Object.assign(meta,JSON.parse(fs.readFileSync(`syr/${g}.meta.json`)));for(const[n,w,h,ax,ay,lt,z]of JSON.parse(fs.readFileSync(`syr/${f}`))){if(beztakyh.has(n))continue;beztakyh.add(n);L.push({n,w,h,ax,ay,lt,d:B.subarray(z,z+w*h*4),g:g[0]==='m'?1:0})}}
+fs.mkdirSync(D+'i',{recursive:true});const ico=s=>{const b=Buffer.from(s.d);for(let i=3;i<b.length;i+=4)if(b[i])b[i]=255;fs.writeFileSync(D+'i/'+s.n+'.png',png(s.w,s.h,b))};
+if(ikony)for(const s of L)if(/^(kult|skl|gos|lab|kry|kop)\d$|^wez$|^V\d1$|^U1$|^...I0$|^...T1$|^E[234]$|^E(smutok|hniv|spokij|dusza)$|^mk|^cha\d$|^cer$|^kzI0$|^znah0$/.test(s.n))ico(s);
+L.sort((a,b)=>a.g-b.g||b.h-a.h);let pg=[],x=0,y=0,rh=0;const nova=()=>{pg.push(Buffer.alloc(P*P*4));x=y=rh=0};nova();const vys=[];
+for(const s of L){const w=(s.w+7)&~3,h=(s.h+7)&~3;if(x+w>P){x=0;y+=rh;rh=0}if(y+h>P){vys.push(P);nova()}for(let j=0;j<s.h;j++)s.d.copy(pg.at(-1),((y+j)*P+x)*4,j*s.w*4,(j+1)*s.w*4);A.k[s.n]=[A.baza+pg.length-1,x,y,s.w,s.h,s.ax,s.ay,s.lt];x+=w;rh=Math.max(rh,h)}vys.push(Math.min(P,(y+rh+3)&~3));
+for(const f of fs.readdirSync(D)){const m=/^a(\d+)_/.exec(f);if(m&&+m[1]>=A.baza)fs.unlinkSync(D+f)}
+let kb=0;pg.forEach((B,i)=>{const id=A.baza+i,v=vys[i],m1=half(P,P,B),m2=half(P/2,P/2,m1);[[P,B],[P/2,m1],[P/4,m2]].forEach(([w,b],m)=>{const f=png(w,v>>m,b.subarray(0,w*(v>>m)*4));kb+=f.length/1024;fs.writeFileSync(`${D}a${id}_${m}.png`,f)});A.storinky.push({gr:'d',vys:v})});
+if(fs.existsSync('syr/svit.raw')&&!fs.existsSync(D+'g3_0.png')){const gb=fs.readFileSync('syr/svit.raw'),GW=4096;for(let s=0;s<2;s++){let B=Buffer.alloc(P*P*4);for(let y=0;y<P;y++)gb.copy(B,y*P*4,(y*GW+s*P)*4,(y*GW+(s+1)*P)*4);let w=P;for(let m=0;m<3;m++){const f=png(w,w,B);kb+=f.length/1024;fs.writeFileSync(`${D}g${s+2}_${m}.png`,f);B=half(w,w,B);w/=2}}fs.copyFileSync('syr/svit.json',D+'svit.json')}
+A.duhy=meta;fs.writeFileSync(D+'atlas.json',JSON.stringify(A));fs.writeFileSync('src/gotovi.ts',`export const GOTOVI:string[]=${JSON.stringify(['dmk','les',...Object.keys(meta).filter(k=>k!=='dmk'&&k!=='les')].sort())};\n`+'export const MISCE:Record<string,number[][]>='+JSON.stringify(Object.fromEntries(Object.entries(meta).map(([k,m])=>[k,m.misce])))+';\n');console.log('сторінок',A.storinky.length,'нових',pg.length,Math.round(kb),'КБ',Object.keys(meta).join());
