@@ -1802,9 +1802,9 @@
   },
   {
    "krok": 7,
-   "tryger": "Грибник підійшов до лісу",
-   "tekst": "Пошли Домовика налякати грибника",
-   "pidsvitka": "Домовик, потім грибник",
+   "tryger": "Двоє людей прийшли на світло",
+   "tekst": "Пошли Домовика налякати людей",
+   "pidsvitka": "Домовик, потім люди",
    "nagoroda": "25 страху"
   },
   {
@@ -1888,5 +1888,64 @@
    "чорний ринок"
   ],
   "pravylo": "Не продавати те, без чого не росте кристал: емоції й кристал душі"
+ },
+ "kola": {
+  "opys": "Три кола: база, ліс, край. Край має 8 ділянок. Світло відкриває ділянку, розвідник там помічає людей.",
+  "dilianok": 8,
+  "svitla_za_rivnem": [
+   0,
+   2,
+   4,
+   6,
+   8
+  ],
+  "svitlo_cina": [
+   {
+    "derevo": 40,
+    "krystal": 20
+   },
+   {
+    "derevo": 70,
+    "krystal": 40
+   },
+   {
+    "derevo": 180,
+    "krystal": 100
+   },
+   {
+    "derevo": 300,
+    "krystal": 180
+   },
+   {
+    "derevo": 600,
+    "krystal": 400
+   },
+   {
+    "derevo": 900,
+    "krystal": 650
+   },
+   {
+    "derevo": 1500,
+    "krystal": 1000
+   },
+   {
+    "derevo": 2200,
+    "krystal": 1500
+   }
+  ],
+  "pomitnist": {
+   "rozvidka": 0.75,
+   "khytrist": 0.6,
+   "inshi": 0.45,
+   "za_shvydkist": 0.15,
+   "yaskrave": 0.15,
+   "vezha_za_riven": 0.08,
+   "maks": 0.95
+  },
+  "popered_sek": 60,
+  "zasidka_sek": 3,
+  "ozyrayutsia_sek": 25,
+  "kradut_chastka": 0.06,
+  "nedotorkane": 30
  }
 }

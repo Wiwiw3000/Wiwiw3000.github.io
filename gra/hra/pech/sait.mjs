@@ -1,0 +1,11 @@
+import fs from'node:fs';import path from'node:path';import{createHash}from'node:crypto';
+const D=path.resolve(process.argv[2]||'dist'),L=[];
+const ide=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())ide(p);else if(f.name!=='sw.js')L.push(p)}};ide(D);L.sort();
+const H=createHash('sha256');for(const p of L)H.update(path.relative(D,p)).update(fs.readFileSync(p));
+const F=L.map(p=>path.relative(D,p).split(path.sep).join('/')).filter(f=>f!=='index.html'),V=H.digest('hex').slice(0,12);
+fs.writeFileSync(path.join(D,'sw.js'),`const V='les-${V}',F=${JSON.stringify(F)};
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{const c=await caches.open(V);await c.add(new Request('./',{cache:'reload'}));for(let i=0;i<F.length;i+=6)await Promise.all(F.slice(i,i+6).map(async f=>{const s=await caches.match(f);if(s&&f.startsWith('assets/'))return c.put(f,s);const r=await fetch(f,{cache:'no-cache'});if(r.ok)await c.put(f,r)}))})())});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('les-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;if(q.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(V);try{const r=await Promise.race([fetch(q),new Promise((_,n)=>setTimeout(n,4000))]);if(r.ok)return r}catch{}return await c.match('./')||fetch(q)})());return}e.respondWith((async()=>await(await caches.open(V)).match(q,{ignoreSearch:true})||await caches.match(q)||fetch(q))())});
+`);
+console.log(V,F.length,(L.reduce((a,p)=>a+fs.statSync(p).size,0)/1048576).toFixed(1)+' МБ');

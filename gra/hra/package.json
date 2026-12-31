@@ -1,1 +1,1 @@
-{"name":"tumannyi-lis","private":true,"type":"module","scripts":{"start":"vite --open","build":"tsc && vite build --base ./","test":"node --test test/sym.test.ts"},"devDependencies":{"typescript":"^6.0.0","vite":"^8.0.0"}}
+{"name":"tumannyi-lis","private":true,"type":"module","scripts":{"start":"vite --open","build":"tsc && vite build --base ./ && node pech/sait.mjs dist","test":"node --test test/*.test.ts"},"devDependencies":{"typescript":"^6.0.0","vite":"^8.0.0"}}
