@@ -188,7 +188,7 @@ def perevir():
         ok(max(T, key=T.get) == d['id'], 'головний дух суміші ' + d['id'])
     ok(R['biy']['ok'], 'баланс духів')
     ok(max(R['biy']['u_top10'].values()) <= 40, 'дух надто часто в найкращих командах')
-    ok([x['mist'] for x in B['dim_kultystiv']['rivni']] == [2, 4, 6, 9, 12], 'місткість дому культистів')
+    ok([x['mist'] for x in B['dim_kultystiv']['rivni']] == [3, 5, 7, 9, 12], 'місткість дому культистів')
     ok(all(x['krystaliv'] == 60 for x in B['vivtar_stykhii']['rivni']), 'вівтар бере 60')
     for k, b in B.items():
         ok(len(b['maks']) == 5 and b['maks'] == sorted(b['maks']), 'максимум ' + k)
