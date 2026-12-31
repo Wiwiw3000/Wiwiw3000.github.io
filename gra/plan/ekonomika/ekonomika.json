@@ -213,7 +213,14 @@
   "maks_na_budovi": 4,
   "stepin_robotnykiv": 0.8,
   "rubka_dereva_za_hv": 4,
-  "nikoly_menshe": 2
+  "nikoly_menshe": 2,
+  "poholos": {
+   "z_rivnia": 2,
+   "treba": 100,
+   "krystal_vyris": 100,
+   "vidbyly_napad": 100,
+   "nalyakaly": 35
+  }
  },
  "budivli": {
   "shahta": {

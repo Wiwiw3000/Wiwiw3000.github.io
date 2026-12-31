@@ -20,7 +20,7 @@ button:focus-visible{outline:3px solid var(--zol);outline-offset:2px}button:disa
 #zum{position:fixed;z-index:2;right:14px;bottom:14px;display:grid;gap:8px}#zum button{width:50px;font-size:24px;padding:0}.shah #zum{display:none}
 #panel{position:fixed;z-index:3;left:14px;bottom:88px;width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - 200px);overflow:auto;background:var(--nich);border:2px solid var(--moh);padding:14px 16px 16px;box-shadow:0 6px #0008}
 #panel.shp{left:auto;right:14px;top:84px;bottom:auto;width:380px;max-height:calc(100dvh - 104px)}#panel.buduy{width:min(700px,calc(100vw - 28px))}
-#panel h2{margin:0 48px 8px 0;font-size:23px;font-weight:400;color:var(--zol)}#panel h2 small{white-space:nowrap;font-size:16px;color:#a9c4bc}#panel p{margin:8px 0}.chomu{color:var(--zle)}
+#panel h2{margin:0 48px 8px 0;font-size:23px;font-weight:400;color:var(--zol)}#panel h2 small{white-space:nowrap;font-size:16px;color:#a9c4bc}#panel p{margin:8px 0}#panel h3{margin:14px 0 0;font-size:18px;font-weight:400;color:var(--zol)}.chomu{color:var(--zle)}
 .x{position:absolute;right:10px;top:10px;width:44px;min-height:44px;font-size:24px;padding:0}.port{float:right;height:92px;max-width:110px;margin:2px 46px 6px 10px}
 .gol{width:100%;margin-top:8px;display:flex;gap:6px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:19px;min-height:54px}.gol:not(:disabled){border-color:var(--kr)}
 .cina{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:18px}.cina span{display:inline-flex;gap:4px;align-items:center}.cina b{font-weight:400}.cina .ik{height:22px}.cina .malo b{color:var(--zle)}
